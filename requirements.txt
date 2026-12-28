@@ -1,0 +1,10 @@
+numpy
+scipy
+pandas
+scikit-learn
+statsmodels
+lifelines
+gudhi
+torch
+torch_geometric
+# optional, per script: opencv-python, openslide-python, pylibCZIrw, tifffile, pyarrow, scikit-image, transformers
