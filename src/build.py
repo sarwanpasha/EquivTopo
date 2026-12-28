@@ -18,11 +18,12 @@ def _pin():
 
 W = "/path/to/EquivTopo_work"
 D = W + "/datasets"
-DMAX = 40.0      # um: VR max edge length and Gaussian-basis range
-TILE_UM = 128.0  # um: physical tile size for large images
+DMAX = 40.0          # um: VR max edge length and Gaussian-basis range
+TILE_UM = 128.0      # um: physical tile size for large images
 K = 6
 MIN_CELLS = 8
 NSEEDS = 7
+
 
 def featurize(pos):
     """pos: [n,2] float64 in um -> dict of graph features."""
@@ -69,6 +70,7 @@ def featurize(pos):
     stats = np.array([np.log(n), dens, dist[:, 1].mean()], np.float32)
     return dict(edge_index=e.astype(np.int64), pd0=pd0, pd1=pd1, dh=dh, geo=geo, stats=stats)
 
+
 def finish(item):
     pos, ct, node_y, y, group, extra = item
     pos = np.asarray(pos, np.float64)
@@ -84,6 +86,7 @@ def finish(item):
              y=int(y), group=str(group), **extra, **f)
     return g
 
+
 def tile(pos_px, ct, node_y, mpp, H, Wd, y, group, extra):
     """Split a large image into non-overlapping TILE_UM tiles."""
     t = int(round(TILE_UM / mpp)); out = []
@@ -95,6 +98,7 @@ def tile(pos_px, ct, node_y, mpp, H, Wd, y, group, extra):
                 out.append(((pos_px[m] - [x0, y0]) * mpp, np.asarray(ct)[m], np.asarray(node_y)[m], y, group,
                             dict(extra, tile=[x0, y0])))
     return out
+
 
 # ---------------------------------------------------------------- datasets
 def items_pannuke():
@@ -125,6 +129,7 @@ def items_pannuke():
                 node_classes=["neoplastic", "inflammatory", "connective", "dead", "epithelial"], graph_classes=tissues)
     return items, meta
 
+
 def _lizard_tile(args):
     """One Lizard tile -> (centroids xy, class index 0..6, tile index). Majority class per nucleus is
     computed in one pass with a (instance, class) count table."""
@@ -141,6 +146,7 @@ def _lizard_tile(args):
     np.add.at(tab, (inst[m], cl[m]), 1)
     cls = tab[ids].argmax(1) - 1
     return com, cls, i
+
 
 def items_lizard():
     """Lizard (HoVer-NeXt release, Zenodo 10636591): 256x256 tiles, labels[...,0]=instance id,
@@ -168,6 +174,7 @@ def items_lizard():
                 node_classes=["neutrophil", "epithelial", "lymphocyte", "plasma", "eosinophil", "connective", "mitosis"], graph_classes=[])
     return items, meta
 
+
 def items_nucls():
     """NuCLS (breast, TCGA-BRCA): FOV CSVs, ~0.2 um/px. Node classes = super-classes; AMBIGUOUS ignored. Groups = TCGA patient."""
     import pandas as pd
@@ -189,6 +196,7 @@ def items_nucls():
                 node_classes=list(C), graph_classes=[])
     return items, meta
 
+
 def _bach_items(binary):
     """BACH microscopy (Zenodo 3632035): 2048x1536 @ 0.42 um/px, 4 classes (Normal, Benign, InSitu, Invasive).
     Nuclei (centroid px, HoVer-NeXt Lizard class) come from datasets/bach/nuclei/<name>.npz (see bach_nuclei.py).
@@ -208,6 +216,7 @@ def _bach_items(binary):
                 node_classes=[], graph_classes=["InSitu", "Invasive"] if binary else CL)
     return items, meta
 
+
 def _bracs_items(binary):
     """BRACS RoIs (0.25 um/px, rescaled to 0.5 for HoVer-NeXt). 7 classes N, PB, UDH, FEA, ADH, DCIS, IC.
     Group = patient (BRACS.xlsx); binary=True keeps DCIS vs IC (in-situ vs invasive)."""
@@ -225,17 +234,22 @@ def _bracs_items(binary):
                 node_classes=[], graph_classes=["DCIS", "IC"] if binary else CL)
     return items, meta
 
+
 def items_bracs():
     return _bracs_items(False)
+
 
 def items_bracs2():
     return _bracs_items(True)
 
+
 def items_bach():
     return _bach_items(False)
 
+
 def items_bach2():
     return _bach_items(True)
+
 
 def _tcga_items(task):
     import csv
@@ -260,17 +274,22 @@ def _tcga_items(task):
     meta = dict(name="tcga_" + task, mpp=mpp, n_ct=7, n_node_cls=0, n_graph_cls=2, node_classes=[], graph_classes=names)
     return items, meta
 
+
 def items_tcga_msi():
     return _tcga_items("msi")
+
 
 def items_tcga_imm():
     return _tcga_items("imm")
 
+
 def items_monusac():
     import monusac_parse; return monusac_parse.items(D, tile)
 
+
 def items_monuseg():
     import monuseg_parse; return monuseg_parse.items(D, tile)
+
 
 # ---------------------------------------------------------------- splits
 def make_splits(graphs, name):
@@ -297,6 +316,7 @@ def make_splits(graphs, name):
         out[str(s)] = {k: [int(i) for i in range(len(groups)) if assign[groups[i]] == k] for k in ("train", "val", "test")}
     return out
 
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--dataset"); ap.add_argument("--workers", type=int, default=64)
     a = ap.parse_args()
@@ -321,6 +341,7 @@ def main():
                           h0_max=int(max(len(g["pd0"]) for g in graphs)), h1_max=int(max(len(g["pd1"]) for g in graphs)),
                           graph_label_counts=np.bincount(y[y >= 0]).tolist() if (y >= 0).any() else [],
                           split0={k: len(v) for k, v in sp["0"].items()})), flush=True)
+
 
 if __name__ == "__main__":
     main()

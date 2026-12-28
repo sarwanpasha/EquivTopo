@@ -2,7 +2,7 @@
 # usage: newcohort.sh <lower> <UPPER> <nseg>   e.g. newcohort.sh esca ESCA 3
 # Same frozen pipeline as STAD: download -> tiles -> HoVer-NeXt (Lizard) -> nuclei -> topofeat -> hole_fill -> holes_assoc
 c=$1; C=$2; N=$3; W=/path/to/EquivTopo_work
-S='ssh -S /path/to/home/.ssh/equivtopo_cm login1'
+S='ssh -S /path/to/home/.ssh/equivtopo_cm LOGIN_NODE'
 sb(){ $S "cd ~/EquivTopo && sbatch --parsable $*" 2>/dev/null | grep -E '^[0-9]+$'; }
 mkdir -p $W/datasets/$c
 sed -e "s/TCGA-STAD/TCGA-$C/g" -e "s/stad_tcga/${c}_tcga/g" -e "s/tcga_stad/tcga_$c/g" -e "s/stad_dl/${c}_dl/g" stad_dl.sbatch > ${c}_dl.sbatch

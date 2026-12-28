@@ -16,6 +16,7 @@ from torch_geometric.utils import scatter
 
 RMAX = 40.0
 
+
 def delaunay_complex(pos, rmax=RMAX):
     """pos: [n,2] numpy (um). Returns edges [E,2], tris [T,3] (local indices)."""
     from scipy.spatial import Delaunay
@@ -35,6 +36,7 @@ def delaunay_complex(pos, rmax=RMAX):
     st = np.sort(tri, 1)
     keep = np.array([(a, b) in ok and (b, c) in ok and (a, c) in ok for a, b, c in st], bool) if len(st) else np.zeros(0, bool)
     return e.astype(np.int64), st[keep].astype(np.int64)
+
 
 def lowerstar_pairs(f, edges, tris):
     """f: [n] numpy. Returns {0: (bs, ds), 1: (bs, ds)}: birth/death simplices as vertex rows padded with -1
@@ -57,6 +59,7 @@ def lowerstar_pairs(f, edges, tris):
         out[k][1].append(list(d) + [-1] * (3 - len(d)) if len(d) else [-1, -1, -1])
     return {k: (np.array(v[0], np.int64).reshape(-1, 3), np.array(v[1], np.int64).reshape(-1, 3)) for k, v in out.items()}
 
+
 def _smax(F, S, ch, tau):
     """Simplex value = max of vertex values (exact lower-star value) and a continuous soft-argmax
     credit over the simplex vertices (for per-node attribution)."""
@@ -66,6 +69,7 @@ def _smax(F, S, ch, tau):
     val = V.max(1).values
     w = torch.softmax(V / tau, 1) * m
     return val, w
+
 
 def batch_persistence(F, ptr, edges_l, tris_l, tau=0.01):
     """F: [N,C] tensor. Returns per dim: dict(b, d [M]; ch, g [M]; bs, ds [M,3] global vertex ids;
@@ -97,6 +101,7 @@ def batch_persistence(F, ptr, edges_l, tris_l, tau=0.01):
         res[k] = dict(b=b, d=d, ch=ch, g=g, bs=bs, ds=ds, wb=wb, wd=wd)
     return res
 
+
 class PairSet(nn.Module):
     """PersLay-style DeepSet over (b, d, d-b, onehot(channel)); returns graph vectors and per-node attributions."""
 
@@ -126,6 +131,7 @@ class PairSet(nn.Module):
                 rows, cols = m.nonzero(as_tuple=True)
                 node = node.index_add(0, S[rows, cols], Wt[rows, cols, None] * e[rows])
         return self.rho(z), node
+
 
 class LTopoNet(nn.Module):
     """Invariant MPNN backbone + learnable type-aware filtration + persistence readout.

@@ -1,36 +1,38 @@
 """EquivTopo models.
 
 All encoders consume a PyG batch with fields:
-  x [N, F] node input features (one-hot cell type, or constant ones when hidden)
-  pos [N, 2] nucleus centroids in micrometres
-  edge_index symmetric kNN graph
-  batch [N] graph index
-  pd0,pd1 [M, 2] persistence pairs (birth, death) in micrometres, with pd0_batch/pd1_batch
-  dh [G, 32] pairwise-distance histogram (control)
-  geo [N, 20] per-node coordinate-free geometry: 16 sorted kNN distances + 4 radius counts (control)
-  stats [G, 3] log #cells, density, mean 1-NN distance (control)
+  x        [N, F]   node input features (one-hot cell type, or constant ones when hidden)
+  pos      [N, 2]   nucleus centroids in micrometres
+  edge_index        symmetric kNN graph
+  batch    [N]      graph index
+  pd0,pd1  [M, 2]   persistence pairs (birth, death) in micrometres, with pd0_batch/pd1_batch
+  dh       [G, 32]  pairwise-distance histogram (control)
+  geo      [N, 20]  per-node coordinate-free geometry: 16 sorted kNN distances + 4 radius counts (control)
+  stats    [G, 3]   log #cells, density, mean 1-NN distance (control)
 
 Variants (string flags):
-  equiv distance-only invariant MPNN (backbone)
-  topo + PersLay(H0) + PersLay(H1)
-  topo_h0 + PersLay(H0) only, second slot filled by a zero-input DeepSet of same size (capacity kept)
-  topo_h1 + PersLay(H1) only, likewise
-  topo_shuf + PersLay on diagrams permuted across graphs (shuffled-diagram control; permutation fixed at load)
-  cap + two DeepSets over final node embeddings (capacity-matched, no new information)
-  geo + two DeepSets over per-node kNN-distance/density descriptors (strong coordinate-free geometry)
-  dh + MLP on 32-bin distance histogram (old control), padded to same output size
-  gat GAT with raw positions as node features (non-invariant baseline)
+  equiv        distance-only invariant MPNN (backbone)
+  topo         + PersLay(H0) + PersLay(H1)
+  topo_h0      + PersLay(H0) only, second slot filled by a zero-input DeepSet of same size (capacity kept)
+  topo_h1      + PersLay(H1) only, likewise
+  topo_shuf    + PersLay on diagrams permuted across graphs (shuffled-diagram control; permutation fixed at load)
+  cap          + two DeepSets over final node embeddings (capacity-matched, no new information)
+  geo          + two DeepSets over per-node kNN-distance/density descriptors (strong coordinate-free geometry)
+  dh           + MLP on 32-bin distance histogram (old control), padded to same output size
+  gat          GAT with raw positions as node features (non-invariant baseline)
 Any variant may add "+stats" to concatenate cell-count/density scalars before the head.
 """
 import torch, torch.nn as nn, torch.nn.functional as F
 from torch_geometric.nn import GATConv
 from torch_geometric.utils import scatter
 
+
 def mlp(i, h, o, act_last=False):
     layers = [nn.Linear(i, h), nn.ReLU(), nn.Linear(h, o)]
     if act_last:
         layers.append(nn.ReLU())
     return nn.Sequential(*layers)
+
 
 class GaussianBasis(nn.Module):
     def __init__(self, B=16, dmax=40.0):
@@ -40,6 +42,7 @@ class GaussianBasis(nn.Module):
 
     def forward(self, d):
         return torch.exp(-((d[:, None] - self.mu[None, :]) ** 2) / (2 * self.sigma ** 2))
+
 
 class InvariantMPLayer(nn.Module):
     def __init__(self, h, B):
@@ -52,6 +55,7 @@ class InvariantMPLayer(nn.Module):
         m = self.msg(torch.cat([h[src], eb], -1))
         m = scatter(m, dst, dim=0, dim_size=h.size(0), reduce="mean")
         return self.upd(torch.cat([h, m], -1))
+
 
 class DeepSet(nn.Module):
     """rho( sum_x w(x) phi(x) ) per set; PersLay form when inputs are (b,d)/s."""
@@ -69,6 +73,7 @@ class DeepSet(nn.Module):
         else:
             z = scatter(self.w(x) * self.phi(x), idx, dim=0, dim_size=G, reduce="sum")
         return self.rho(z)
+
 
 class EquivTopoNet(nn.Module):
     def __init__(self, in_dim, n_out, variant="equiv", level="graph", h=64, L=2, B=16, dmax=40.0, use_stats=False):
@@ -129,6 +134,7 @@ class EquivTopoNet(nn.Module):
         # head input expects h + extra (+3); node-level h replaces g
         return self.head(z)
 
+
 class GATBaseline(nn.Module):
     """Positions as raw node features: not E(2)-invariant."""
 
@@ -153,12 +159,14 @@ class GATBaseline(nn.Module):
             h = torch.cat([h, data.stats[data.batch]], -1)
         return self.head(h)
 
+
 def build_model(variant, in_dim, n_out, level, dmax=40.0):
     use_stats = variant.endswith("+stats")
     base = variant.replace("+stats", "")
     if base == "gat":
         return GATBaseline(in_dim, n_out, level=level, use_stats=use_stats)
     return EquivTopoNet(in_dim, n_out, variant=base, level=level, dmax=dmax, use_stats=use_stats)
+
 
 def n_params(m):
     return sum(p.numel() for p in m.parameters() if p.requires_grad)

@@ -1,0 +1,12 @@
+Addendum 1 to prereg_external.txt, written 2026-12-27 before any segmentation or analysis output of Orion / SurGen / cSCC exists
+(only file listings, the Orion parquet schema and the first three rows of the SurGen label CSVs have been looked at).
+Implementation details fixed now:
+- Orion: only tiles meeting the hole_fill eligibility rule (>=50 nuclei, >=4 epithelial) enter. V2 primary = CD8a, cases with >=5 ring-enclosed
+  lymphocyte-class cells; >=1 and >=20 and CD3e reported as sensitivity. Crops are 166 um wide, so rings larger than a crop cannot be seen.
+- SurGen: slide-level 5-year label and MMR/MSI label taken from the repository CSVs (all splits pooled); the meaning of label 1 is read from the
+  repository README and stated with the result. Age and stage are not in those CSVs, so the adjusted model uses MMR only (deviation from the
+  original wording "age, stage and MMR where available"). The association is computed once, after the download is complete.
+  Slides whose CZI cannot be read are excluded and counted.
+- cSCC: label = folder (response / no_response); 12 tiles per slide by the STAD rule.
+- Tiling for SurGen uses a ~16 um/px thumbnail so that the tissue mask matches the TCGA rule; background outside the scan is masked.
+Sun Dec 27 09:31:00 PM CST 2026

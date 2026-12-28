@@ -1,0 +1,11 @@
+Pre-specified replication in three further TCGA cohorts: ESCA (oesophageal), PAAD (pancreatic), UCEC (endometrial).
+Written before any slide of these cohorts is downloaded. Pipeline frozen = STAD pipeline (tiles, HoVer-NeXt Lizard, hnx2npz, topofeat, hole_fill.py, holes_assoc.py, surv_assoc.py); code unchanged except paths.
+Primary (per cohort, one-sided, alpha 0.05; logistic per SD, Thorsson C2 vs C1, adjusted for age, stage, MSI where available, frac_epi/lym/con, lym_within20_epi, lym_epi_meandist, density):
+  H1 holes_with_lym_p100 OR>1 ; H2 holes_single_lym_p100 OR>1 ; H3 h1_per100_epi OR>1.
+A cohort is analysed for C2 vs C1 only if it has >=30 patients in each class; otherwise reported as not testable.
+Secondary: joint model lymphocyte rings vs non-lymphocyte rings; meta-analysis (inverse-variance, random effects) of H1 across COADREAD, STAD and the new cohorts.
+Outcome (exploratory unless stated): Cox per SD of holes_with_lym_p100 for OS/DSS/PFS adjusted for age+stage, in all five cohorts; prediction: HR<1. COADREAD OS/DSS showed no replicated association earlier.
+Caveat fixed in advance: the nucleus classifier was trained on colon tissue (Lizard); cell typing in non-GI tissue (UCEC, PAAD) may be less accurate.
+Thu Dec 24 02:04:38 PM CST 2026
+ADDENDUM (orthogonal molecular validation, written before the RNA signature table is opened): ring features from H&E vs Thorsson 68 RNA immune signatures. Primary: holes_with_lym_p100 correlates positively (Spearman) with the CD8 signature (CD8_PCA) and the IFN-gamma signatures (IFNG_score, IFN_21978456), and the partial correlation controlling frac_lym and lym_within20_epi stays positive; in COADREAD, STAD and each new cohort. Negative control: rings enclosing a single stromal cell (holes_single_con) show weaker correlation than lymphocyte rings.
+Thu Dec 24 02:12:22 PM CST 2026

@@ -93,9 +93,18 @@ squamous cell carcinoma cohort (Zenodo 13986860). No data are redistributed here
 ## Layout
 
 ```
-src/        Python modules and scripts (run from inside src/ or add it to PYTHONPATH)
-slurm/      Slurm job templates and small driver scripts
-examples/   minimal_example.py
+src/            Python modules and scripts (run from inside src/ or add it to PYTHONPATH)
+slurm/          Slurm job templates and small driver scripts (downloads, tiling, segmentation, training, analysis)
+prereg/         analysis plans written, with a time stamp, before the corresponding data were processed
+results_text/   plain-text outputs of the summary and association scripts
+examples/       minimal_example.py
 ```
 
-Baseline wrappers (HACT-Net), dataset download jobs and the time-stamped analysis plans are being added.
+Further scripts in `src/`: `hact.py`, `hact_lt.py` (HACT-Net baseline with and without a topology branch), `stats.py`,
+`run_pack.py` (runs many training configurations on one node), `interp.py`, `cycles_fig.py`, and per-dataset parsers.
+The `stad_*` scripts are the gastric-cancer copies of the `tcga_*` scripts; `slurm/newcohort.sh` derives the same set
+for any other TCGA cohort.
+
+## License
+
+MIT, see `LICENSE`.

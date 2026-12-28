@@ -1,0 +1,7 @@
+Addendum 2 to prereg_external.txt (SurGen), written before any SurGen segmentation output has been read or any association computed.
+The bulk CZI download from EBI was unreliable (58 of 371 files readable, server throttling), so the slides are not downloaded whole.
+surgen_tiles_remote.py reads each CZI's subblock directory by HTTP range requests and fetches only the pyramid subblocks needed for the
+thumbnail and the 12 tiles into a sparse local copy that pylibCZIrw reads as usual. Tile selection code is unchanged. Validation: for
+slide T001 the two tiles cut this way are pixel-identical to the tiles cut from the complete local file.
+Gate: the association is computed once, only if every slide in the server listing (423 files) was processed without error (TILES_COMPLETE).
+Sun Dec 27 10:20:50 PM CST 2026

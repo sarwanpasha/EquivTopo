@@ -1,7 +1,7 @@
 #!/bin/bash
 # submit the external-cohort pipelines (prereg_external.txt); every job is an sbatch job named equivTopo_*
 cd ~/EquivTopo; W=/path/to/EquivTopo_work
-S='ssh -S /path/to/home/.ssh/equivtopo_cm login1'
+S='ssh -S /path/to/home/.ssh/equivtopo_cm LOGIN_NODE'
 sb(){ $S "cd ~/EquivTopo && sbatch --parsable $*" 2>/dev/null | grep -E '^[0-9]+$'; }
 for d in orion surgen cscc; do mkdir -p $W/datasets/$d; done
 grep -q orion hnx2npz.py || sed -i 's/"paad", "ucec"):/"paad", "ucec", "orion", "surgen", "cscc"):/' hnx2npz.py; echo "hnx2npz orion lines: $(grep -c orion hnx2npz.py)"

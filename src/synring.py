@@ -14,7 +14,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build
 W = build.W
 
+
 SIZE = 128.0
+
 
 def patch(seed):
     """Patch of side SIZE um. Ring radius scales with SIZE; the gap is a fixed 40 um arc, so the fraction
@@ -42,6 +44,7 @@ def patch(seed):
     th = rng.uniform(0, 2 * np.pi); R = np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]])
     pos = (pos - S / 2) @ R.T + S / 2
     return (pos, ct, ct, lab, f"g{seed // 4}", dict(idx=seed))
+
 
 if __name__ == "__main__":
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 1200

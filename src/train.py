@@ -13,10 +13,13 @@ from model import build_model, n_params
 
 W = "/path/to/EquivTopo_work"
 
+
 def set_seed(s):
     random.seed(s); np.random.seed(s); torch.manual_seed(s); torch.cuda.manual_seed_all(s)
 
+
 LT = False
+
 
 def to_data(g, level, hide_types, n_ct):
     n = len(g["pos"])
@@ -43,6 +46,7 @@ def to_data(g, level, hide_types, n_ct):
         d.y = torch.as_tensor(g["node_y"]).long()
     return d
 
+
 @torch.no_grad()
 def evaluate(model, loader, level, dev):
     model.eval(); P, Y = [], []
@@ -57,6 +61,7 @@ def evaluate(model, loader, level, dev):
             "bal_acc": float(balanced_accuracy_score(Y, P)),
             "acc": float(accuracy_score(Y, P)), "n": int(len(Y))}
 
+
 @torch.no_grad()
 def invariance_errors(model, loader, dev, n_trials=8):
     model.eval(); b = next(iter(loader)).to(dev)
@@ -69,6 +74,7 @@ def invariance_errors(model, loader, dev, n_trials=8):
             b2.pos = b.pos @ R.T + (torch.rand(1, 2, device=dev) * 100 - 50)
             errs[kind] = max(errs[kind], float((model(b2) - base).abs().max()))
     return errs
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -160,6 +166,7 @@ def main():
         os.makedirs(W + "/models", exist_ok=True)
         torch.save({"state": best_state, "in_dim": in_dim, "n_out": n_out, "args": vars(a)}, f"{W}/models/{tag}.pt")
     print(tag, "val", round(best, 4), "test", round(res["test"]["macro_f1"], 4), "ep", best_ep, f"{res['seconds']:.0f}s")
+
 
 if __name__ == "__main__":
     main()

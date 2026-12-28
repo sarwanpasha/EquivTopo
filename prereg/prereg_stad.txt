@@ -1,0 +1,10 @@
+Pre-specified external replication in TCGA-STAD (written before any STAD feature is computed).
+Pipeline frozen: stad_tiles.py (= tcga_tiles.py paths), HoVer-NeXt Lizard, hnx2npz, stad_topofeat.py (= tcga_topofeat.py), hole_fill.py, holes_assoc.py (unchanged code; DS=stad).
+Primary (one-sided direction from COADREAD, alpha 0.05, logistic per SD adjusted for age, stage, MSI, frac_epi/lym/con, lym_within20_epi, lym_epi_meandist, density; full STAD cohort, Thorsson C2 vs C1):
+  P1 h1_per100_epi  OR>1
+  P2 holes_with_lym_p100  OR>1
+Secondary: P3 holes_single_p100 OR>1; P4 holes_with_lym_p100 higher in STAD_EBV and STAD_MSI than in STAD_CIN+STAD_GS (Mann-Whitney); P5 joint model lym-holes vs non-lym holes.
+Fri Dec 18 05:03:29 PM CST 2026
+ADDENDUM (still before any STAD nuclei/feature exists): exploratory P6 holes_single_lym_p100 OR>1 and P7 joint holes_single_lym vs holes_single_con; derived post hoc from COADREAD size split.
+Fri Dec 18 05:36:27 PM CST 2026
+ADDENDUM 2 (written before any STAD foundation-model feature exists; STAD FM extraction jobs 1258492/3 still pending): prediction test with frozen patient_fm_topo.py (md5 6b59989091cfe2a705fa725e2ed4770b). Primary: C2 vs C1 AUROC of FM+spatial+topo exceeds FM+spatial and FM, for Phikon and Phikon-v2, in the 20-repeat 5-fold CV. Secondary: MSI (no direction predicted; COADREAD showed no topology gain for MSI).\nTue Dec 22 04:48:24 AM CST 2026

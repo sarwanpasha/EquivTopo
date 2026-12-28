@@ -1,0 +1,9 @@
+Pre-specified analyses on public external cohorts; written before any of these data are downloaded.
+(1) Orion-CRC (Lin et al. 2023; H&E and CD8a/CD3e/Pan-CK immunofluorescence of the SAME section; HF csmp-hub/orion-crc crops, 40 cases): protein-level validation of the H&E-only ring definition. Nuclei are segmented and typed on H&E only (HoVer-NeXt Lizard, crops rescaled to 0.5 um/px); marker intensity = mean IF signal in a disc of radius 3 um at each H&E nucleus centroid; a cell is marker-positive if above the Otsu threshold of log-intensity over all nuclei of that case.
+   V1 cells typed 'lymphocyte' on H&E and enclosed by an epithelial ring are CD3e+ and CD8a+ more often than chance: report fractions with case-clustered bootstrap CI.
+   V2 (primary) the CD8a+ fraction among ring-enclosed lymphocyte-class cells is HIGHER than among non-enclosed lymphocyte-class cells (case-level paired Wilcoxon, one-sided).
+   V3 ring-forming 'epithelial' cells are Pan-CK+ (sanity check of the ring boundary).
+(2) SurGen SR386 (Myles et al.; 427 primary colorectal cancers, 5-year survival, MMR status): outcome. Same tiling/segmentation/ring pipeline at 0.5 um/px. Primary: holes_with_lym_p100 per SD is associated with better 5-year survival (logistic and, if times are available, Cox), adjusted for age, stage and MMR where available; one-sided, alpha 0.05. Secondary: higher in dMMR than pMMR tumours.
+(3) Histo-Miner cSCC (Zenodo 13986860; 45 patients, H&E before anti-PD-1, responder labels): treatment response, EXPLORATORY (n=45; skin SCC is outside the tissue the nucleus classifier was trained on). Prediction: holes_with_lym_p100 higher in responders (one-sided Mann-Whitney).
+All three use the frozen feature code (complex_, hole_fill.regions). Results are reported whatever the outcome.
+Thu Dec 24 02:26:16 PM CST 2026
