@@ -1,0 +1,38 @@
+tiles 2267 nuclei 325626 cases 40
+H&E centroid falls inside a VitaminP whole-cell mask: 0.959; inside a nucleus mask: 0.959
+==== measurement: disc (nuclei with a value: 325626)
+  enclosed lym      n=   2248 CD45+ 0.750 CD8a+ 0.193 CD3e+ 0.308 E-cadherin+ 0.294 Pan-CK+ 0.401
+  non-enclosed lym  n=  20935 CD45+ 0.797 CD8a+ 0.158 CD3e+ 0.432 E-cadherin+ 0.034 Pan-CK+ 0.070
+  epithelial        n= 183464 CD45+ 0.103 CD8a+ 0.030 CD3e+ 0.051 E-cadherin+ 0.663 Pan-CK+ 0.690
+  connective        n= 110254 CD45+ 0.364 CD8a+ 0.041 CD3e+ 0.136 E-cadherin+ 0.056 Pan-CK+ 0.083
+  enclosed lym: CD45+PanCK- 0.490 | CD45+PanCK+ 0.259 | CD45-PanCK+ 0.141 | CD45-PanCK- 0.109
+  non-enclosed lym: CD45+PanCK- 0.762 | CD45+PanCK+ 0.035 | CD45-PanCK+ 0.034 | CD45-PanCK- 0.169
+  V2-style CD8a+ (all lymphocyte-class): cases 32 median enclosed 0.047 vs non 0.145; higher in 6/32; one-sided p(greater)=0.999 p(less)=0.00104
+  V2-style CD8a+ (CD45+ lymphocyte-class only): cases 25 median enclosed 0.167 vs non 0.210; higher in 8/25; one-sided p(greater)=0.885 p(less)=0.121
+  V2-style CD3e+ (all lymphocyte-class): cases 32 median enclosed 0.141 vs non 0.427; higher in 6/32; one-sided p(greater)=1 p(less)=2.45e-05
+  V2-style CD3e+ (CD45+ lymphocyte-class only): cases 25 median enclosed 0.348 vs non 0.533; higher in 7/25; one-sided p(greater)=0.988 p(less)=0.0128
+  V2-style CD45+ (all lymphocyte-class): cases 32 median enclosed 0.600 vs non 0.804; higher in 5/32; one-sided p(greater)=1 p(less)=1.76e-06
+==== measurement: cell (nuclei with a value: 312170)
+  enclosed lym      n=   2144 CD45+ 0.749 CD8a+ 0.195 CD3e+ 0.306 E-cadherin+ 0.349 Pan-CK+ 0.428
+  non-enclosed lym  n=  20393 CD45+ 0.813 CD8a+ 0.166 CD3e+ 0.434 E-cadherin+ 0.040 Pan-CK+ 0.069
+  epithelial        n= 174282 CD45+ 0.112 CD8a+ 0.029 CD3e+ 0.049 E-cadherin+ 0.793 Pan-CK+ 0.786
+  connective        n= 106763 CD45+ 0.390 CD8a+ 0.042 CD3e+ 0.133 E-cadherin+ 0.065 Pan-CK+ 0.086
+  enclosed lym: CD45+PanCK- 0.468 | CD45+PanCK+ 0.281 | CD45-PanCK+ 0.147 | CD45-PanCK- 0.104
+  non-enclosed lym: CD45+PanCK- 0.776 | CD45+PanCK+ 0.037 | CD45-PanCK+ 0.032 | CD45-PanCK- 0.155
+  V2-style CD8a+ (all lymphocyte-class): cases 32 median enclosed 0.049 vs non 0.151; higher in 8/32; one-sided p(greater)=0.994 p(less)=0.00625
+  V2-style CD8a+ (CD45+ lymphocyte-class only): cases 26 median enclosed 0.173 vs non 0.199; higher in 10/26; one-sided p(greater)=0.766 p(less)=0.242
+  V2-style CD3e+ (all lymphocyte-class): cases 32 median enclosed 0.184 vs non 0.424; higher in 5/32; one-sided p(greater)=1 p(less)=1.13e-05
+  V2-style CD3e+ (CD45+ lymphocyte-class only): cases 26 median enclosed 0.367 vs non 0.534; higher in 6/26; one-sided p(greater)=0.997 p(less)=0.00281
+  V2-style CD45+ (all lymphocyte-class): cases 32 median enclosed 0.597 vs non 0.819; higher in 4/32; one-sided p(greater)=1 p(less)=1.16e-06
+==== measurement: nuc (nuclei with a value: 312366)
+  enclosed lym      n=   2141 CD45+ 0.739 CD8a+ 0.197 CD3e+ 0.311 E-cadherin+ 0.317 Pan-CK+ 0.405
+  non-enclosed lym  n=  20462 CD45+ 0.808 CD8a+ 0.165 CD3e+ 0.436 E-cadherin+ 0.035 Pan-CK+ 0.065
+  epithelial        n= 173924 CD45+ 0.114 CD8a+ 0.032 CD3e+ 0.052 E-cadherin+ 0.779 Pan-CK+ 0.781
+  connective        n= 107252 CD45+ 0.377 CD8a+ 0.043 CD3e+ 0.133 E-cadherin+ 0.062 Pan-CK+ 0.083
+  enclosed lym: CD45+PanCK- 0.483 | CD45+PanCK+ 0.255 | CD45-PanCK+ 0.149 | CD45-PanCK- 0.112
+  non-enclosed lym: CD45+PanCK- 0.775 | CD45+PanCK+ 0.033 | CD45-PanCK+ 0.032 | CD45-PanCK- 0.160
+  V2-style CD8a+ (all lymphocyte-class): cases 32 median enclosed 0.051 vs non 0.145; higher in 7/32; one-sided p(greater)=0.997 p(less)=0.00367
+  V2-style CD8a+ (CD45+ lymphocyte-class only): cases 25 median enclosed 0.167 vs non 0.200; higher in 9/25; one-sided p(greater)=0.817 p(less)=0.19
+  V2-style CD3e+ (all lymphocyte-class): cases 32 median enclosed 0.185 vs non 0.426; higher in 6/32; one-sided p(greater)=1 p(less)=1.27e-05
+  V2-style CD3e+ (CD45+ lymphocyte-class only): cases 25 median enclosed 0.358 vs non 0.546; higher in 6/25; one-sided p(greater)=0.991 p(less)=0.00937
+  V2-style CD45+ (all lymphocyte-class): cases 32 median enclosed 0.576 vs non 0.820; higher in 4/32; one-sided p(greater)=1 p(less)=5.53e-07

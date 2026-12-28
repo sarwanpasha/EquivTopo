@@ -1,0 +1,40 @@
+== bach (metric: macro-F1)
+  fm_ltopoctx    n=20 0.8991 +- 0.0307
+  fm_ltopo       n=20 0.8901 +- 0.0426
+  fm_capctx      n=20 0.8951 +- 0.0367
+  fm_cap         n=20 0.9007 +- 0.0335
+  fm_abmil       n=20 0.8958 +- 0.0338
+    fm_ltopoctx fm_capctx:+0.0040 p=0.647 13/20 | fm_cap:-0.0016 p=0.806 9/20 | fm_abmil:+0.0034 p=0.64 9/20 | fm_ltopo:+0.0090 p=0.307 11/20
+    fm_ltopo fm_capctx:-0.0050 p=0.665 14/20 | fm_cap:-0.0106 p=0.224 8/20 | fm_abmil:-0.0056 p=0.419 10/20
+== bach2 (metric: macro-F1)
+  fm_ltopoctx    n=20 0.8985 +- 0.0768
+  fm_ltopo       n=20 0.9024 +- 0.0825
+  fm_capctx      n=20 0.9059 +- 0.0611
+  fm_cap         n=20 0.8816 +- 0.0753
+  fm_abmil       n=20 0.9085 +- 0.0585
+    fm_ltopoctx fm_capctx:-0.0074 p=0.74 7/20 | fm_cap:+0.0169 p=0.494 11/20 | fm_abmil:-0.0100 p=0.644 7/20 | fm_ltopo:-0.0038 p=0.568 4/20
+    fm_ltopo fm_capctx:-0.0036 p=0.878 10/20 | fm_cap:+0.0208 p=0.431 14/20 | fm_abmil:-0.0062 p=0.79 8/20
+== bracs (metric: macro-F1)
+  fm_ltopoctx    n=20 0.6777 +- 0.0284
+  fm_ltopo       n=20 0.6799 +- 0.0291
+  fm_capctx      n=20 0.6716 +- 0.0288
+  fm_cap         n=20 0.6771 +- 0.0313
+  fm_abmil       n=20 0.6679 +- 0.0328
+    fm_ltopoctx fm_capctx:+0.0061 p=0.3 11/20 | fm_cap:+0.0005 p=0.916 12/20 | fm_abmil:+0.0098 p=0.0226 14/20 | fm_ltopo:-0.0022 p=0.563 9/20
+    fm_ltopo fm_capctx:+0.0083 p=0.154 9/20 | fm_cap:+0.0027 p=0.619 9/20 | fm_abmil:+0.0120 p=0.0369 14/20
+== bracs2 (metric: macro-F1)
+  fm_ltopoctx    n=20 0.9483 +- 0.0294
+  fm_ltopo       n=20 0.9338 +- 0.0290
+  fm_capctx      n=20 0.9356 +- 0.0347
+  fm_cap         n=20 0.9344 +- 0.0268
+  fm_abmil       n=20 0.9264 +- 0.0364
+    fm_ltopoctx fm_capctx:+0.0126 p=0.116 14/20 | fm_cap:+0.0139 p=0.0496 13/20 | fm_abmil:+0.0218 p=0.00879* 16/20 | fm_ltopo:+0.0144 p=0.00336* 15/20
+    fm_ltopo fm_capctx:-0.0018 p=0.778 11/20 | fm_cap:-0.0005 p=0.923 8/20 | fm_abmil:+0.0074 p=0.319 12/20
+== bracs_official (metric: weighted F1)
+  fm_ltopoctx    n=10 0.6120 +- 0.0146
+  fm_ltopo       n=10 0.6159 +- 0.0113
+  fm_capctx      n=10 0.6031 +- 0.0116
+  fm_cap         n=10 0.6098 +- 0.0106
+  fm_abmil       n=10 0.5968 +- 0.0120
+    fm_ltopoctx fm_capctx:+0.0089 p=0.0873 7/10 | fm_cap:+0.0022 p=0.703 6/10 | fm_abmil:+0.0152 p=0.0275 8/10 | fm_ltopo:-0.0039 p=0.412 5/10
+    fm_ltopo fm_capctx:+0.0128 p=0.03 9/10 | fm_cap:+0.0061 p=0.306 6/10 | fm_abmil:+0.0191 p=0.00183* 9/10

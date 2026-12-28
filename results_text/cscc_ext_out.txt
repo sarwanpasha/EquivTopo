@@ -1,0 +1,7 @@
+patients 45 responders 28 non-responders 17 median tiles 12.0
+class fractions over all tiles: {'epi': 0.324, 'lym': 0.302, 'pla': 0.053, 'neu': 0.003, 'con': 0.311, 'eos': 0.0, 'oth': 0.007}
+ring_lym_p100          median responders 1.519 vs non-responders 1.165; AUC 0.706; one-sided p=0.0112
+ring_single_lym_p100   median responders 0.988 vs non-responders 0.752; AUC 0.727; one-sided p=0.00592
+ring_p100              median responders 2.258 vs non-responders 1.863; AUC 0.651; one-sided p=0.0471
+frac_lym               median responders 0.291 vs non-responders 0.232; AUC 0.590; one-sided p=0.16
+frac_epi               median responders 0.247 vs non-responders 0.276; AUC 0.466; one-sided p=0.65

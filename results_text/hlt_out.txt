@@ -1,0 +1,20 @@
+== bach
+  hact       n=20 0.8154 +- 0.0426
+  hact_lt    n=20 0.8149 +- 0.0460 | vs hact: -0.0005 p=0.966 wins 13/20 | vs hact_cap: +0.0057 p=0.623 wins 11/20
+  hact_cap   n=20 0.8092 +- 0.0499 | vs hact: -0.0062 p=0.602 wins 8/20
+  hact_topo  n=20 0.7933 +- 0.0637 | vs hact: -0.0221 p=0.175 wins 8/20 | vs hact_cap: -0.0160 p=0.288 wins 8/20
+== bach2
+  hact       n=20 0.8783 +- 0.0605
+  hact_lt    n=20 0.8660 +- 0.0477 | vs hact: -0.0123 p=0.479 wins 9/20 | vs hact_cap: +0.0339 p=0.0428 wins 15/20
+  hact_cap   n=20 0.8321 +- 0.0545 | vs hact: -0.0461 p=0.00294 wins 4/20
+  hact_topo  n=20 0.8645 +- 0.0602 | vs hact: -0.0137 p=0.237 wins 7/20 | vs hact_cap: +0.0324 p=0.0394 wins 12/20
+== bracs
+  hact       n=20 0.5850 +- 0.0321
+  hact_lt    n=20 0.5928 +- 0.0352 | vs hact: +0.0078 p=0.319 wins 11/20 | vs hact_cap: +0.0139 p=0.227 wins 12/20
+  hact_cap   n=20 0.5789 +- 0.0360 | vs hact: -0.0061 p=0.499 wins 10/20
+  hact_topo  n=20 0.5923 +- 0.0289 | vs hact: +0.0073 p=0.256 wins 11/20 | vs hact_cap: +0.0134 p=0.176 wins 12/20
+== bracs2
+  hact       n=20 0.8791 +- 0.0298
+  hact_lt    n=20 0.8954 +- 0.0562 | vs hact: +0.0163 p=0.201 wins 14/20 | vs hact_cap: +0.0156 p=0.323 wins 12/20
+  hact_cap   n=20 0.8798 +- 0.0540 | vs hact: +0.0007 p=0.956 wins 11/20
+  hact_topo  n=20 0.8811 +- 0.0554 | vs hact: +0.0021 p=0.881 wins 10/20 | vs hact_cap: +0.0014 p=0.913 wins 10/20

@@ -1,0 +1,18 @@
+tiles total 3228 eligible 2267 cases 40 nuclei 325626
+class counts (0 oth,1 epi,2 lym,3 pla,4 neu,5 con,6 eos): {0: 478, 1: 183464, 2: 23183, 3: 7810, 4: 294, 5: 110254, 6: 143}
+lymphocyte-class cells 23183; ring-enclosed 2248 (882 in single-cell rings); cases with >=1 enclosed 39
+== V1: marker-positive fraction, ring-enclosed H&E lymphocytes vs all nuclei (case-clustered bootstrap 95% CI)
+  CD3e+     enclosed lym 0.308 [0.239,0.360] | single-cell-ring lym 0.329 | non-enclosed lym 0.432 | all nuclei 0.114 [0.091,0.138]
+  CD8a+     enclosed lym 0.193 [0.118,0.239] | single-cell-ring lym 0.207 | non-enclosed lym 0.158 | all nuclei 0.046 [0.032,0.061]
+  CD45+     enclosed lym 0.750 [0.608,0.813] | single-cell-ring lym 0.704 | non-enclosed lym 0.797 | all nuclei 0.259 [0.214,0.296]
+  Pan-CK+   enclosed lym 0.401 [0.260,0.484] | single-cell-ring lym 0.525 | non-enclosed lym 0.070 | all nuclei 0.426 [0.358,0.493]
+== V2 (primary): CD8a+ fraction among enclosed vs non-enclosed lymphocyte-class cells, per case, one-sided paired Wilcoxon
+  CD8a+ min_enclosed>=1: cases 39 median enclosed 0.022 vs non-enclosed 0.141; higher in 7/39; p=1
+  CD8a+ min_enclosed>=5: cases 32 median enclosed 0.047 vs non-enclosed 0.145; higher in 6/32; p=0.999
+  CD8a+ min_enclosed>=20: cases 18 median enclosed 0.136 vs non-enclosed 0.179; higher in 5/18; p=0.951
+  CD3e+ min_enclosed>=1: cases 39 median enclosed 0.139 vs non-enclosed 0.433; higher in 7/39; p=1
+  CD3e+ min_enclosed>=5: cases 32 median enclosed 0.141 vs non-enclosed 0.427; higher in 6/32; p=1
+  CD3e+ min_enclosed>=20: cases 18 median enclosed 0.199 vs non-enclosed 0.439; higher in 2/18; p=1
+== V3: ring-forming epithelial cells vs other classes, Pan-CK / E-cadherin positive fraction
+  Pan-CK+      ring epithelial 0.619 | other epithelial 0.699 | non-epithelial 0.087
+  E-cadherin+  ring epithelial 0.586 | other epithelial 0.673 | non-epithelial 0.056

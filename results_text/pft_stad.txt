@@ -1,0 +1,19 @@
+stad  patients 381 FM dim 768
+== C2vsC1: n=294 pos=181
+   FM                 AUROC 0.5768 +- 0.0256
+   FM+spatial         AUROC 0.5845 +- 0.0217
+   FM+spatial+topo    AUROC 0.5898 +- 0.0196
+   spatial            AUROC 0.5333 +- 0.0182
+   spatial+topo       AUROC 0.5743 +- 0.0137
+   FM+spatial+topo vs FM: +0.0130 (repeats won 14/20; CV repeats are not independent)
+   FM+spatial+topo vs FM+spatial: +0.0053 (repeats won 9/20; CV repeats are not independent)
+   spatial+topo vs spatial: +0.0410 (repeats won 20/20; CV repeats are not independent)
+== MSI: n=379 pos=73
+   FM                 AUROC 0.6993 +- 0.0351
+   FM+spatial         AUROC 0.7412 +- 0.0178
+   FM+spatial+topo    AUROC 0.7748 +- 0.0204
+   spatial            AUROC 0.6693 +- 0.0137
+   spatial+topo       AUROC 0.6617 +- 0.0227
+   FM+spatial+topo vs FM: +0.0755 (repeats won 20/20; CV repeats are not independent)
+   FM+spatial+topo vs FM+spatial: +0.0336 (repeats won 18/20; CV repeats are not independent)
+   spatial+topo vs spatial: -0.0077 (repeats won 6/20; CV repeats are not independent)

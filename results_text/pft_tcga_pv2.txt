@@ -1,0 +1,19 @@
+tcga _pv2 patients 568 FM dim 1024
+== C2vsC1: n=529 pos=95
+   FM                 AUROC 0.6518 +- 0.0172
+   FM+spatial         AUROC 0.6464 +- 0.0177
+   FM+spatial+topo    AUROC 0.7017 +- 0.0095
+   spatial            AUROC 0.6576 +- 0.0054
+   spatial+topo       AUROC 0.6880 +- 0.0131
+   FM+spatial+topo vs FM: +0.0499 (repeats won 20/20; CV repeats are not independent)
+   FM+spatial+topo vs FM+spatial: +0.0552 (repeats won 20/20; CV repeats are not independent)
+   spatial+topo vs spatial: +0.0304 (repeats won 20/20; CV repeats are not independent)
+== MSI: n=567 pos=89
+   FM                 AUROC 0.7254 +- 0.0178
+   FM+spatial         AUROC 0.7368 +- 0.0173
+   FM+spatial+topo    AUROC 0.7470 +- 0.0110
+   spatial            AUROC 0.6548 +- 0.0097
+   spatial+topo       AUROC 0.6366 +- 0.0243
+   FM+spatial+topo vs FM: +0.0216 (repeats won 16/20; CV repeats are not independent)
+   FM+spatial+topo vs FM+spatial: +0.0102 (repeats won 15/20; CV repeats are not independent)
+   spatial+topo vs spatial: -0.0183 (repeats won 6/20; CV repeats are not independent)

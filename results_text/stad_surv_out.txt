@@ -1,0 +1,29 @@
+patients 386 discovery 233 validation 153
+stad patients 381
+OS ring_lym_p100          adj=none                             n=359 ev=148 HR=0.907 [0.77,1.08] p=0.264
+OS ring_lym_p100          adj=age+stage                        n=350 ev=143 HR=0.912 [0.76,1.09] p=0.311
+OS ring_lym_p100          adj=age+stage+frac_lym+lym_within20_epi n=339 ev=138 HR=0.843 [0.66,1.08] p=0.18
+OS ring_single_lym_p100   adj=none                             n=359 ev=148 HR=0.892 [0.75,1.06] p=0.191
+OS ring_single_lym_p100   adj=age+stage                        n=350 ev=143 HR=0.898 [0.75,1.07] p=0.231
+OS ring_single_lym_p100   adj=age+stage+frac_lym+lym_within20_epi n=339 ev=138 HR=0.828 [0.65,1.05] p=0.117
+OS ring_p100              adj=none                             n=359 ev=148 HR=0.959 [0.81,1.13] p=0.622
+OS ring_p100              adj=age+stage                        n=350 ev=143 HR=0.940 [0.79,1.12] p=0.487
+OS ring_p100              adj=age+stage+frac_lym+lym_within20_epi n=339 ev=138 HR=0.904 [0.71,1.15] p=0.409
+DSS ring_lym_p100          adj=none                             n=359 ev=89 HR=0.844 [0.67,1.06] p=0.146
+DSS ring_lym_p100          adj=age+stage                        n=350 ev=88 HR=0.862 [0.68,1.09] p=0.21
+DSS ring_lym_p100          adj=age+stage+frac_lym+lym_within20_epi n=339 ev=85 HR=0.793 [0.57,1.10] p=0.168
+DSS ring_single_lym_p100   adj=none                             n=359 ev=89 HR=0.819 [0.65,1.03] p=0.0875
+DSS ring_single_lym_p100   adj=age+stage                        n=350 ev=88 HR=0.839 [0.67,1.06] p=0.138
+DSS ring_single_lym_p100   adj=age+stage+frac_lym+lym_within20_epi n=339 ev=85 HR=0.766 [0.56,1.05] p=0.0952
+DSS ring_p100              adj=none                             n=359 ev=89 HR=0.883 [0.71,1.10] p=0.27
+DSS ring_p100              adj=age+stage                        n=350 ev=88 HR=0.894 [0.71,1.12] p=0.332
+DSS ring_p100              adj=age+stage+frac_lym+lym_within20_epi n=339 ev=85 HR=0.851 [0.62,1.17] p=0.318
+PFS ring_lym_p100          adj=none                             n=360 ev=124 HR=0.855 [0.70,1.04] p=0.112
+PFS ring_lym_p100          adj=age+stage                        n=351 ev=123 HR=0.863 [0.71,1.05] p=0.142
+PFS ring_lym_p100          adj=age+stage+frac_lym+lym_within20_epi n=340 ev=120 HR=0.787 [0.59,1.04] p=0.0939
+PFS ring_single_lym_p100   adj=none                             n=360 ev=124 HR=0.843 [0.70,1.02] p=0.08
+PFS ring_single_lym_p100   adj=age+stage                        n=351 ev=123 HR=0.856 [0.70,1.04] p=0.117
+PFS ring_single_lym_p100   adj=age+stage+frac_lym+lym_within20_epi n=340 ev=120 HR=0.790 [0.61,1.03] p=0.0793
+PFS ring_p100              adj=none                             n=360 ev=124 HR=0.877 [0.73,1.06] p=0.173
+PFS ring_p100              adj=age+stage                        n=351 ev=123 HR=0.881 [0.73,1.07] p=0.198
+PFS ring_p100              adj=age+stage+frac_lym+lym_within20_epi n=340 ev=120 HR=0.813 [0.62,1.07] p=0.139

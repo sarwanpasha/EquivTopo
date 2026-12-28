@@ -3,4 +3,4 @@ __pycache__/
 *.pt
 *.npz
 logs/
-results*/
+/results/

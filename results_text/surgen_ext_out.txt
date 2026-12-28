@@ -1,0 +1,28 @@
+README lines on the labels:
+  SurGen: 1020 H&E-stained Whole Slide Images With Survival and Genetic Markers
+SurGen is a publicly available colorectal cancer dataset comprising 1,020 whole slide images (WSIs) from 843 cases. Each WSI is digitised at 40× magnification (0.1112 µm/pixel) and is accompanied by key genetic marker; <em>KRAS, NRAS, BRAF</em> as well as <em>mismatch repair (MMR) status</em> and <em>five-year survival</em> data (available for 426 cases). This repository provides standard train-validation-test splits and example scripts to facilitate machine learning experiments in computational pathology, biomarker discovery, and prognostic modelling. SurGen aims to advance cancer diagnostics by offering a consistent, high-quality dataset with rich annotations, supporting both targeted research on primary colorectal tumours and broader studies of metastatic sites.
+1. **SR386** – Primary colorectal cancer (427 WSIs) with five-year survival data.
+  title={SurGen: 1020 H\&E-stained whole-slide images with survival and genetic markers},
+This guide outlines the steps necessary to reproduce the experiments and results described in the SurGen dataset repository/paper. The tissue segmentation and patch extraction pipeline is based on [CLAM](https://github.com/mahmoodlab/CLAM/)'s implementation which originally utilised [OpenSlide](https://openslide.org/api/python/). Significant changes have been made to enable compatibility with .CZI whole slide images (WSIs), incorporate pretrained patch-based feature extraction models, and transition from h5py to zarr. 
+
+survival label counts {0: 264, 1: 159} | msi label counts {0: 391, 1: 32}
+patients with rings 419 with survival label 415 with msi 415 median tiles 12.0
+sur ~ ring_lym_p100          adj=none           n=415 OR/SD=1.005 [0.82,1.23] p2=0.962
+sur ~ ring_lym_p100          adj=msi            n=415 OR/SD=0.994 [0.81,1.21] p2=0.955
+sur ~ ring_lym_p100          adj=msi+frac_lym   n=415 OR/SD=0.995 [0.81,1.22] p2=0.959
+   ring_lym_p100: median label1 0.828 (n=154) vs label0 0.927 (n=261); MWU two-sided p=0.555
+sur ~ ring_single_lym_p100   adj=none           n=415 OR/SD=0.954 [0.78,1.17] p2=0.643
+sur ~ ring_single_lym_p100   adj=msi            n=415 OR/SD=0.947 [0.77,1.16] p2=0.597
+sur ~ ring_single_lym_p100   adj=msi+frac_lym   n=415 OR/SD=0.950 [0.78,1.16] p2=0.618
+   ring_single_lym_p100: median label1 0.538 (n=154) vs label0 0.583 (n=261); MWU two-sided p=0.492
+sur ~ ring_p100              adj=none           n=415 OR/SD=1.059 [0.87,1.29] p2=0.573
+sur ~ ring_p100              adj=msi            n=415 OR/SD=1.050 [0.86,1.28] p2=0.633
+sur ~ ring_p100              adj=msi+frac_lym   n=415 OR/SD=1.043 [0.85,1.28] p2=0.679
+   ring_p100: median label1 1.310 (n=154) vs label0 1.351 (n=261); MWU two-sided p=0.97
+sur ~ frac_lym               adj=none           n=415 OR/SD=0.950 [0.78,1.16] p2=0.617
+sur ~ frac_lym               adj=msi            n=415 OR/SD=0.947 [0.77,1.16] p2=0.597
+   frac_lym: median label1 0.174 (n=154) vs label0 0.185 (n=261); MWU two-sided p=0.454
+msi: ring_lym_p100: median label1 1.138 (n=31) vs label0 0.876 (n=384); MWU one-sided (1>0) p=0.0614
+msi: ring_single_lym_p100: median label1 0.718 (n=31) vs label0 0.568 (n=384); MWU one-sided (1>0) p=0.153
+msi: ring_p100: median label1 1.631 (n=31) vs label0 1.335 (n=384); MWU one-sided (1>0) p=0.0881
+msi: frac_lym: median label1 0.190 (n=31) vs label0 0.180 (n=384); MWU one-sided (1>0) p=0.418

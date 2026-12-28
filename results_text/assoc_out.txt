@@ -1,0 +1,56 @@
+patients 569 discovery 342 validation 227
+== MSI-H vs MSS
+         feature  disc_diff  disc_p  disc_q  val_diff  val_p replicated
+          h0_lym     0.7159  0.0000  0.0000    0.3470 0.3082      False
+   h1_per100_epi     0.7830  0.0002  0.0018    0.4631 0.4558      False
+          h1_epi     0.7766  0.0003  0.0020    0.6584 0.1704      False
+          h0_con     0.3409  0.0014  0.0066   -0.0192 1.0000      False
+         density     0.2732  0.0106  0.0401    0.0758 0.4247      False
+          h0_pla     0.2434  0.0230  0.0702   -0.0514 0.4680      False
+lym_within20_epi     0.3130  0.0259  0.0702    0.3481 0.0322      False
+   h1_per100_con    -0.2439  0.0394  0.0936   -0.2769 0.1307      False
+== C2 vs C1
+         feature  disc_diff  disc_p  disc_q  val_diff  val_p replicated
+   h1_per100_epi     0.9912  0.0000  0.0000    0.6950 0.0023       True
+          h0_lym     0.6553  0.0000  0.0001    0.5464 0.0031       True
+          h1_epi     0.8833  0.0000  0.0001    0.4936 0.0595      False
+          h0_con     0.2283  0.0051  0.0243    0.3214 0.0215       True
+        frac_lym     0.1622  0.0168  0.0637    0.1726 0.0521      False
+lym_within20_epi     0.2534  0.0827  0.2620    0.2317 0.2840      False
+          h0_epi     0.2393  0.1249  0.2971    0.1184 0.6661      False
+         density     0.1070  0.1251  0.2971    0.1830 0.2575      False
+== MSI vs CIN subtype
+      feature  disc_diff  disc_p  disc_q  val_diff  val_p replicated
+       h0_lym     0.8171  0.0000  0.0001    0.4887 0.2355      False
+       h0_con     0.5195  0.0010  0.0091    0.0826 0.7156      False
+       h0_pla     0.5254  0.0023  0.0146    0.0339 0.5635      False
+h1_per100_con    -0.3872  0.0081  0.0341   -0.2993 0.1682      False
+      density     0.3577  0.0090  0.0341    0.0949 0.4855      False
+       h1_epi     0.5992  0.0275  0.0706    0.8895 0.1120      False
+h1_per100_epi     0.6243  0.0277  0.0706    0.7009 0.1819      False
+       h0_epi     0.3906  0.0297  0.0706   -0.1025 0.4234      False
+== OS cox
+         feature  disc_diff  disc_p  disc_q  val_diff  val_p replicated
+   h1_per100_pla     1.1440  0.2184  0.9594    1.0188 0.8814      False
+lym_epi_meandist     1.1060  0.2435  0.9594    0.8644 0.4425      False
+          h1_pla     1.1461  0.2749  0.9594    1.0570 0.5887      False
+        frac_con     1.1032  0.3685  0.9594    0.9485 0.7333      False
+   h1_per100_lym     0.9241  0.4872  0.9594    1.0307 0.8191      False
+          h1_epi     1.0728  0.5531  0.9594    1.1934 0.1551      False
+          h1_con     0.9332  0.5811  0.9594    0.8158 0.2187      False
+        frac_epi     0.9439  0.5852  0.9594    1.0198 0.9050      False
+== DSS cox
+         feature  disc_diff  disc_p  disc_q  val_diff  val_p replicated
+lym_within20_epi     1.4518  0.0306  0.3237    1.3634 0.1227      False
+          h1_epi     1.2918  0.0527  0.3237    1.0796 0.6502      False
+   h1_per100_con     0.7227  0.0681  0.3237    0.6918 0.0448      False
+          h1_con     0.6597  0.0682  0.3237    0.5342 0.0147      False
+          h1_pla     1.2213  0.1277  0.4298    0.8825 0.5864      False
+   h1_per100_epi     1.2383  0.1357  0.4298    0.9734 0.8846      False
+   h1_per100_pla     1.1693  0.2567  0.6572    0.8676 0.4604      False
+lym_epi_meandist     0.8150  0.2903  0.6572    0.8242 0.4107      False
+
+replicated: [['C2 vs C1', 'h1_per100_epi'], ['C2 vs C1', 'h0_lym'], ['C2 vs C1', 'h0_con']]
+ADJ C2 vs C1 h1_per100_epi: OR/SD=2.374 p=8.618e-11 n=517 (adj: ['age', 'stage', 'frac_epi'])
+ADJ C2 vs C1 h0_lym: OR/SD=1.766 p=2.457e-06 n=517 (adj: ['age', 'stage', 'frac_lym'])
+ADJ C2 vs C1 h0_con: OR/SD=1.251 p=0.03381 n=517 (adj: ['age', 'stage', 'frac_con'])

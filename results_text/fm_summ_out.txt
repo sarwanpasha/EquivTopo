@@ -1,0 +1,61 @@
+== bach (metric: macro-F1)
+  fm_ltopoctx    n=20 0.9079 +- 0.0333
+  fm_ltopo       n=20 0.9039 +- 0.0296
+  fm_ltopo_type  n=20 0.8973 +- 0.0354
+  fm_cap         n=20 0.8937 +- 0.0353
+  fm_abmil       n=20 0.8885 +- 0.0334
+  fm_mean        n=20 0.8987 +- 0.0348
+    fm_ltopoctx fm_cap:+0.0142 p=0.088 14/20 | fm_abmil:+0.0193 p=0.00627* 16/20 | fm_mean:+0.0092 p=0.265 10/20 | fm_ltopo:+0.0040 p=0.574 12/20
+    fm_ltopo fm_cap:+0.0102 p=0.256 12/20 | fm_abmil:+0.0153 p=0.0836 13/20 | fm_mean:+0.0052 p=0.528 12/20
+== bach2 (metric: macro-F1)
+  fm_ltopoctx    n=20 0.9187 +- 0.0655
+  fm_ltopo       n=20 0.9185 +- 0.0665
+  fm_ltopo_type  n=20 0.9214 +- 0.0789
+  fm_cap         n=20 0.9093 +- 0.0742
+  fm_abmil       n=20 0.9209 +- 0.0567
+  fm_mean        n=20 0.9111 +- 0.0550
+    fm_ltopoctx fm_cap:+0.0094 p=0.582 6/20 | fm_abmil:-0.0021 p=0.84 7/20 | fm_mean:+0.0076 p=0.479 11/20 | fm_ltopo:+0.0002 p=0.976 6/20
+    fm_ltopo fm_cap:+0.0092 p=0.6 8/20 | fm_abmil:-0.0024 p=0.855 6/20 | fm_mean:+0.0074 p=0.612 9/20
+== bracs (metric: macro-F1)
+  fm_ltopoctx    n=20 0.6813 +- 0.0337
+  fm_ltopo       n=20 0.6866 +- 0.0346
+  fm_ltopo_type  n=20 0.6811 +- 0.0347
+  fm_cap         n=20 0.6887 +- 0.0322
+  fm_abmil       n=20 0.6685 +- 0.0299
+  fm_mean        n=20 0.6688 +- 0.0285
+    fm_ltopoctx fm_cap:-0.0075 p=0.316 7/20 | fm_abmil:+0.0128 p=0.0981 15/20 | fm_mean:+0.0125 p=0.115 16/20 | fm_ltopo:-0.0053 p=0.415 9/20
+    fm_ltopo fm_cap:-0.0021 p=0.66 10/20 | fm_abmil:+0.0181 p=0.00108* 16/20 | fm_mean:+0.0178 p=0.003* 15/20
+== bracs2 (metric: macro-F1)
+  fm_ltopoctx    n=20 0.9416 +- 0.0400
+  fm_ltopo       n=20 0.9426 +- 0.0345
+  fm_ltopo_type  n=20 0.9422 +- 0.0263
+  fm_cap         n=20 0.9396 +- 0.0255
+  fm_abmil       n=20 0.9457 +- 0.0237
+  fm_mean        n=20 0.9370 +- 0.0310
+    fm_ltopoctx fm_cap:+0.0021 p=0.82 12/20 | fm_abmil:-0.0041 p=0.673 12/20 | fm_mean:+0.0047 p=0.584 13/20 | fm_ltopo:-0.0010 p=0.898 11/20
+    fm_ltopo fm_cap:+0.0030 p=0.679 12/20 | fm_abmil:-0.0031 p=0.689 10/20 | fm_mean:+0.0056 p=0.426 13/20
+== bracs_official (metric: weighted F1)
+  fm_ltopoctx    n=10 0.6308 +- 0.0130
+  fm_ltopo       n=10 0.6212 +- 0.0176
+  fm_ltopo_type  n=10 0.6263 +- 0.0077
+  fm_cap         n=10 0.6266 +- 0.0121
+  fm_abmil       n=10 0.6201 +- 0.0085
+  fm_mean        n=10 0.5967 +- 0.0123
+    fm_ltopoctx fm_cap:+0.0042 p=0.357 4/10 | fm_abmil:+0.0107 p=0.0222 8/10 | fm_mean:+0.0341 p=4.01e-05* 10/10 | fm_ltopo:+0.0096 p=0.0755 7/10
+    fm_ltopo fm_cap:-0.0054 p=0.451 3/10 | fm_abmil:+0.0011 p=0.864 6/10 | fm_mean:+0.0245 p=0.00564* 8/10
+== tcga_imm (metric: patient AUROC)
+  fm_ltopoctx    n=20 0.6586 +- 0.0840
+  fm_ltopo       n= 9 0.6342 +- 0.1009
+  fm_cap         n=20 0.6546 +- 0.0754
+  fm_abmil       n=20 0.6607 +- 0.0836
+  fm_mean        n=13 0.6653 +- 0.0859
+    fm_ltopoctx fm_cap:+0.0041 p=0.641 10/20 | fm_abmil:-0.0021 p=0.809 9/20 | fm_mean:-0.0027 p=0.833 7/13 | fm_ltopo:-0.0026 p=0.784 4/9
+    fm_ltopo fm_cap:-0.0025 p=0.87 5/9 | fm_abmil:-0.0005 p=0.969 4/9 | fm_mean:-0.0066 p=0.685 4/9
+== tcga_msi (metric: patient AUROC)
+  fm_ltopoctx    n=20 0.7760 +- 0.0458
+  fm_ltopo       n= 9 0.7849 +- 0.0511
+  fm_cap         n=20 0.7626 +- 0.0533
+  fm_abmil       n=20 0.7804 +- 0.0430
+  fm_mean        n=13 0.7946 +- 0.0401
+    fm_ltopoctx fm_cap:+0.0134 p=0.173 11/20 | fm_abmil:-0.0043 p=0.44 8/20 | fm_mean:-0.0120 p=0.113 5/13 | fm_ltopo:+0.0103 p=0.402 7/9
+    fm_ltopo fm_cap:+0.0190 p=0.253 7/9 | fm_abmil:-0.0129 p=0.199 2/9 | fm_mean:-0.0159 p=0.118 4/9

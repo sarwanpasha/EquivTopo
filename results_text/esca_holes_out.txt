@@ -1,0 +1,49 @@
+patients 145 discovery 84 validation 61
+esca tiles 1580 patients 145
+tile-level n_holes == h1_epi: 1.0 corr 1.0
+filler composition (all holes, % of filler cells): {'oth': np.float64(2.2), 'lym': np.float64(51.4), 'pla': np.float64(6.5), 'neu': np.float64(1.2), 'con': np.float64(36.8), 'eos': np.float64(1.9)}
+holes containing a lymphocyte: 76.5%; only lymphocytes: 57.1%; only connective: 12.0%; single-cell holes 65.1%
+class counts C1/C2: 53 72 | covariates usable: ['age', 'stage', 'msi', 'frac_epi', 'frac_lym', 'frac_con', 'lym_within20_epi', 'lym_epi_meandist', 'density']
+                           OR                       p                
+cohort                    all    disc     val     all    disc     val
+feature                                                              
+size_mean              0.4547  0.5190  0.4358  0.0040  0.0701  0.2110
+holes_single_lym_p100  1.8703  2.3544  0.8219  0.0181  0.0554  0.7240
+holes_only_lym_p100    1.7664  2.0711  0.7823  0.0285  0.0969  0.6551
+holes_small_lym_p100   1.7532  2.1464  0.7798  0.0304  0.0798  0.6521
+holes_single_p100      1.6498  1.9498  0.9148  0.0437  0.1116  0.8635
+holes_with_lym_p100    1.6453  1.9557  0.7785  0.0511  0.1187  0.6467
+holes_lym_p100         1.6453  1.9557  0.7785  0.0511  0.1187  0.6467
+h1_per100_epi          1.7051  1.8494  0.9270  0.0517  0.1623  0.8834
+holes_small_p100       1.5601  1.8176  0.8520  0.0693  0.1502  0.7529
+holes_only_con_p100    0.6727  0.7085  0.5953  0.0837  0.2799  0.3318
+holes_single_con_p100  0.7002  0.6915  0.6568  0.1075  0.2448  0.3951
+h1_epi_p100            1.4821  1.6846  0.8498  0.1090  0.2090  0.7477
+n_holes_p100           1.4821  1.6846  0.8498  0.1090  0.2090  0.7477
+holes_only_oth_p100    1.5125  2.0537  1.7752  0.1407  0.1203  0.4011
+enclosed_frac_con      0.5642  0.3979  1.1172  0.1500  0.2682  0.8103
+enclosed_frac_pla      0.6327  0.2399  1.7392  0.1733  0.0311  0.3216
+enclosed_frac_oth      1.4622  1.9423  1.5995  0.2179  0.1624  0.3767
+enclosed_frac_eos      1.4067  1.1058  2.3932  0.2192  0.8141  0.1329
+holes_with_con_p100    0.7783  0.8592  0.6978  0.2683  0.6489  0.4202
+holes_with_pla_p100    0.8248  0.6744  0.8055  0.3848  0.2740  0.6127
+holes_with_oth_p100    1.2366  1.9955  1.2635  0.4092  0.1381  0.7122
+holes_nolym_p100       0.8381  0.7955  1.1330  0.4340  0.4797  0.8003
+holes_only_eos_p100    1.1358  0.9808  4.0295  0.5505  0.9420  0.1247
+holes_with_eos_p100    1.1245  0.9664  3.6057  0.5876  0.8998  0.1059
+holes_only_neu_p100    1.1148  0.9678  2.1241  0.6045  0.9019  0.1909
+enclosed_frac_lym      0.8121  0.6214  1.4366  0.6124  0.4909  0.6000
+holes_large_p100       0.9405  0.9370  0.8799  0.8139  0.8684  0.7927
+holes_with_neu_p100    0.9604  0.8428  1.6349  0.8517  0.5430  0.3310
+enclosed_frac_neu      1.0261  1.0929  1.8132  0.9144  0.8004  0.1777
+holes_only_pla_p100    0.9943  0.9357  0.9231  0.9776  0.8128  0.8539
+holes_large_lym_p100   1.0031  1.0125  0.8469  0.9904  0.9740  0.7328
+JOINT all 109 {'holes_lym_p100': (1.72, 0.039), 'holes_nolym_p100': (0.78, 0.28)}
+JOINT disc 65 {'holes_lym_p100': (1.99, 0.12), 'holes_nolym_p100': (0.79, 0.47)}
+JOINT val 44 {'holes_lym_p100': (0.7, 0.54), 'holes_nolym_p100': (1.29, 0.64)}
+JOINT all 109 {'holes_small_lym_p100': (2.36, 0.011), 'holes_large_lym_p100': (0.6, 0.12)}
+JOINT disc 65 {'holes_small_lym_p100': (2.87, 0.044), 'holes_large_lym_p100': (0.59, 0.27)}
+JOINT val 44 {'holes_small_lym_p100': (0.81, 0.76), 'holes_large_lym_p100': (0.95, 0.93)}
+JOINT all 109 {'holes_single_lym_p100': (1.94, 0.017), 'holes_single_con_p100': (0.69, 0.094)}
+JOINT disc 65 {'holes_single_lym_p100': (2.35, 0.063), 'holes_single_con_p100': (0.72, 0.31)}
+JOINT val 44 {'holes_single_lym_p100': (0.94, 0.92), 'holes_single_con_p100': (0.67, 0.43)}
