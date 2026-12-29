@@ -37,6 +37,18 @@ class TF:  # pyramidal OME-TIFF (RGB H&E): full-resolution level held in memory
         return o
 
 
+def dcframe(b):
+    """one encapsulated frame -> RGB. The CPTAC series are JPEG 2000 codestreams that decode straight to RGB
+    (their header says YBR_FULL_422, which is why OpenSlide refuses them and why no colour conversion is applied here)."""
+    if b[:2] == b'\xff\xd8':
+        t = cv2.imdecode(np.frombuffer(b, np.uint8), cv2.IMREAD_COLOR)
+        if t is None: raise RuntimeError('JPEG frame decode failed')
+        return t[..., ::-1]
+    import imagecodecs
+    t = imagecodecs.jpeg2k_decode(b)
+    return np.ascontiguousarray(t[..., :3]) if t.ndim == 3 else np.repeat(t[..., None], 3, 2)
+
+
 class DC:  # DICOM WSI series read frame by frame (for JPEG YBR_FULL_422 series that OpenSlide 4.0 rejects)
     def __init__(self, d):
         import pydicom
@@ -68,9 +80,7 @@ class DC:  # DICOM WSI series read frame by frame (for JPEG YBR_FULL_422 series 
             for tx in range(max(x, 0) // tw, min(x + w, W_ - 1) // tw + 1):
                 i = pos.get((tx, ty))
                 if i is None: continue
-                t = cv2.imdecode(np.frombuffer(fr[i], np.uint8), cv2.IMREAD_COLOR)
-                if t is None: raise RuntimeError('frame decode failed')
-                t = t[..., ::-1]; X, Y = tx * tw - x, ty * th - y
+                t = dcframe(fr[i]); X, Y = tx * tw - x, ty * th - y
                 x0, y0, x1, y1 = max(X, 0), max(Y, 0), min(X + t.shape[1], w), min(Y + t.shape[0], h)
                 if x1 > x0 and y1 > y0: o[y0:y1, x0:x1] = t[y0 - Y:y1 - Y, x0 - X:x1 - X]
         return o
@@ -79,8 +89,8 @@ class DC:  # DICOM WSI series read frame by frame (for JPEG YBR_FULL_422 series 
         if self.L[k][0] > 16000:   # shallow pyramid: decode every frame at 1/8 scale instead of at full size
             fr, pos, tw, th, W_, H_ = self.lev(k); a = np.full((H_ // 8 + th, W_ // 8 + tw, 3), 255, np.uint8)
             for (tx, ty), i in pos.items():
-                t = cv2.imdecode(np.frombuffer(fr[i], np.uint8), cv2.IMREAD_REDUCED_COLOR_8)
-                if t is not None: a[ty * th // 8: ty * th // 8 + t.shape[0], tx * tw // 8: tx * tw // 8 + t.shape[1]] = t[..., ::-1]
+                t = dcframe(fr[i])[::8, ::8]
+                a[ty * th // 8: ty * th // 8 + t.shape[0], tx * tw // 8: tx * tw // 8 + t.shape[1]] = t
             a = a[:H_ // 8, :W_ // 8]
         else: a = self.region(k, 0, 0, self.L[k][0], int(self.L[k][2].TotalPixelMatrixRows))
         return cv2.resize(a, (self.dim[0] // 64, self.dim[1] // 64), interpolation=cv2.INTER_AREA)
