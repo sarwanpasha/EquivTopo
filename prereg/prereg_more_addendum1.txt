@@ -1,0 +1,13 @@
+Addendum 1 to prereg_more.txt, written 2026-12-29 after tiling but before any segmentation output or ring feature of these
+cohorts exists (looked at so far: file listings, slide headers, tile counts, and the outcome columns named below).
+(B) Orion-CRC. Outcome source: the summary table released with the authors' code (matlab-sumAllsample-20220710.mat, rows C01..C40
+    = folders CRC01..CRC40). Time = PFSDays; event = Recurrence, the indicator the authors pass to their own Kaplan-Meier code.
+    40 cases, 25 events, so the evaluability rule (>= 30 cases, >= 10 events) is met. CRC41 has no outcome row and is excluded.
+    Primary: Cox model of ring_lym_p100 per SD, one-sided for hazard ratio < 1, unadjusted (40 cases); a stage-adjusted model
+    and the same models with the released PFSCensor flag as event definition are reported as sensitivity analyses.
+(A) CPTAC-COAD. Slide type comes from the DICOM series description: series marked "normal_tissue" are excluded; series marked
+    "tumor_tissue" and unmarked series are used for the primary analysis; "tumor_tissue" only is a sensitivity analysis.
+    372 series were tiled (12 tiles each where tissue allows). The series are JPEG 2000 and are read frame by frame.
+(D) HANCOCK. Slides are 0.1213 um/px; tiles are resampled to 0.5 um/px like every other cohort. Patients with several tissue
+    blocks contribute all blocks (tiles pooled per patient).
+(C) IMPRESS. All 126 H&E slides (62 HER2-positive, 64 triple-negative) were tiled.
