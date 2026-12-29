@@ -76,7 +76,13 @@ class DC:  # DICOM WSI series read frame by frame (for JPEG YBR_FULL_422 series 
         return o
     def thumb(self):
         k = max(i for i, t in enumerate(self.L) if t[0] >= min(self.dim[0] // 64, self.L[-1][0]) and (t[0] >= self.dim[0] // 64 or i == 0))
-        a = self.region(k, 0, 0, self.L[k][0], int(self.L[k][2].TotalPixelMatrixRows))
+        if self.L[k][0] > 16000:   # shallow pyramid: decode every frame at 1/8 scale instead of at full size
+            fr, pos, tw, th, W_, H_ = self.lev(k); a = np.full((H_ // 8 + th, W_ // 8 + tw, 3), 255, np.uint8)
+            for (tx, ty), i in pos.items():
+                t = cv2.imdecode(np.frombuffer(fr[i], np.uint8), cv2.IMREAD_REDUCED_COLOR_8)
+                if t is not None: a[ty * th // 8: ty * th // 8 + t.shape[0], tx * tw // 8: tx * tw // 8 + t.shape[1]] = t[..., ::-1]
+            a = a[:H_ // 8, :W_ // 8]
+        else: a = self.region(k, 0, 0, self.L[k][0], int(self.L[k][2].TotalPixelMatrixRows))
         return cv2.resize(a, (self.dim[0] // 64, self.dim[1] // 64), interpolation=cv2.INTER_AREA)
     def read(self, x, y, side):
         return self.region(0, x, y, side, side)
