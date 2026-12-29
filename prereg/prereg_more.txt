@@ -1,0 +1,21 @@
+Pre-specified analyses for four further public cohorts. Written before any slide of these cohorts has been downloaded
+(only file listings and catalogue sizes have been looked at).
+Common to all: frozen feature code (tcga_topofeat.complex_, hole_fill.regions); 12 tiles per slide at 0.5 um/px by the STAD rule;
+nuclei by HoVer-NeXt (Lizard classes); patient feature = lymphocyte-containing epithelial rings per 100 epithelial cells (ring_lym_p100),
+with single-lymphocyte rings and all rings as secondary features and lymphocyte fraction as the control. One-sided alpha 0.05 in the
+stated direction; every result is reported whatever the outcome. Tissues other than colorectum are outside the nucleus classifier's
+training domain and are flagged as such.
+(A) CPTAC-COAD (IDC collection cptac_coad, tumour slides only). Primary: ring_lym_p100 is higher in MSI-H than in MSS tumours
+    (Mann-Whitney; logistic model adjusted for lymphocyte fraction). Secondary: positive Spearman correlation with an RNA
+    cytotoxic/interferon score (mean z-score of CD8A, GZMB, PRF1, IFNG, CXCL9, CXCL10) and, where quantified, with CD8A protein.
+(B) Orion-CRC whole slides (H&E of the original cohort). Primary: ring_lym_p100 per SD is associated with longer progression-free
+    survival (Cox, hazard ratio < 1), evaluated only if outcome data are public for >= 30 cases with >= 10 events; otherwise reported
+    as not evaluable.
+(C) IMPRESS (breast, H&E before neoadjuvant chemotherapy; HER2-positive and triple-negative arms). Primary: ring_lym_p100 is higher in
+    patients with pathological complete response than in those with residual disease, pooled with stratification by arm
+    (van Elteren / stratified logistic); each arm also reported separately. Exploratory: relation to the CD8 fraction of the paired
+    IHC slide if a slide-level CD8 measure can be computed without registration.
+(D) HANCOCK (head and neck squamous cell carcinoma, primary-tumour H&E). Primary: ring_lym_p100 per SD is associated with better
+    overall survival (Cox adjusted for age, pT, pN and primary site; hazard ratio < 1). Secondary: lower recurrence; positive Spearman
+    correlation with the CD8 cell density of the tissue microarrays (tumour centre) as released by the dataset authors.
+Multiplicity: the four primary tests are reported with Holm correction alongside the uncorrected values.

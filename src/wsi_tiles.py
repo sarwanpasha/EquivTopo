@@ -1,0 +1,116 @@
+"""Tile whole slides of the four further cohorts (prereg_more.txt): K tissue tiles per slide by the STAD rule
+(same selection code as stad_tiles.py / cscc_tiles.py), 1024 px at 0.5 um/px, for HoVer-NeXt.
+usage: wsi_tiles.py <cptac|orionfull|impress|hancock>      env: W (work dir), EXT (download dir), K, P
+Tile name: <patient>__<slidekey>__<kk>.png ; manifest.csv maps patient/slidekey to the source file."""
+import zlib, os, sys, re, glob, csv, shutil, zipfile, numpy as np, cv2
+from multiprocessing import Pool
+DS = sys.argv[1]; W = os.environ['W']; E = os.environ['EXT']
+OUT = f'{W}/datasets/{DS}/png05'; os.makedirs(OUT, exist_ok=True)
+K = int(os.environ.get('K', 12)); T = 1024; MPP = 0.5
+
+
+class OS:  # openslide: svs, ndpi, DICOM series (openslide >= 4)
+    def __init__(self, f):
+        import openslide
+        self.s = openslide.OpenSlide(f); self.dim = self.s.dimensions
+        self.mpp = float(self.s.properties.get('openslide.mpp-x', 0) or 0)
+    def thumb(self):
+        return np.array(self.s.get_thumbnail((self.dim[0] // 64, self.dim[1] // 64)).convert('RGB'))
+    def read(self, x, y, side):
+        return np.array(self.s.read_region((x, y), 0, (side, side)).convert('RGB'))
+
+
+class TF:  # pyramidal OME-TIFF (RGB H&E): full-resolution level held in memory
+    def __init__(self, f):
+        import tifffile
+        with tifffile.TiffFile(f) as t:
+            s = t.series[0]; a = s.asarray(); ax = s.axes
+            m = re.search(r'PhysicalSizeX="([0-9.eE+-]+)"', t.ome_metadata or '')
+        if ax[0] in 'CS' and a.shape[0] <= 4: a = np.moveaxis(a, 0, -1)
+        self.a = a[..., :3]; self.dim = (a.shape[1], a.shape[0]); self.mpp = float(m.group(1)) if m else 0
+    def thumb(self):
+        return cv2.resize(self.a[::8, ::8], (self.dim[0] // 64, self.dim[1] // 64), interpolation=cv2.INTER_AREA)
+    def read(self, x, y, side):
+        o = np.full((side, side, 3), 255, np.uint8); H, Wd = self.a.shape[:2]
+        x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + side, Wd), min(y + side, H)
+        if x1 > x0 and y1 > y0: o[y0 - y:y1 - y, x0 - x:x1 - x] = self.a[y0:y1, x0:x1]
+        return o
+
+
+def tile(R, key):
+    """identical selection rule to cscc_tiles.py"""
+    mpp0 = R.mpp if 0.05 < R.mpp < 2 else 0.25
+    th = R.thumb(); sx = R.dim[0] / th.shape[1]; sy = R.dim[1] / th.shape[0]
+    hsv = cv2.cvtColor(th, cv2.COLOR_RGB2HSV); m = ((hsv[..., 1] > 20) & (hsv[..., 2] < 235) & (hsv[..., 2] > 40)).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    side = T * MPP / mpp0; r = int(np.ceil(side / 2 / sx)) + 1
+    frac = cv2.blur(m.astype(np.float32), (2 * r + 1, 2 * r + 1))
+    ys, xs = np.nonzero((frac >= 0.6) & (m > 0))
+    if len(xs) == 0: return 0, mpp0
+    rng = np.random.default_rng(zlib.crc32(key.encode())); picked = []
+    g = cv2.cvtColor(th, cv2.COLOR_RGB2GRAY).astype(np.float32); dens = cv2.blur(255 - g, (2 * r + 1, 2 * r + 1))
+    sc = dens[ys, xs] + rng.normal(0, 5, len(xs))
+    for i in np.argsort(-sc):
+        cx, cy = xs[i] * sx, ys[i] * sy
+        if all((cx - a) ** 2 + (cy - b) ** 2 > (1.0 * side) ** 2 for a, b in picked): picked.append((cx, cy))
+        if len(picked) == K: break
+    for k, (cx, cy) in enumerate(picked):
+        im = R.read(int(cx - side / 2), int(cy - side / 2), int(side))
+        cv2.imwrite(f'{OUT}/{key}__{k:02d}.png', cv2.resize(im, (T, T), interpolation=cv2.INTER_AREA)[..., ::-1])
+    return len(picked), mpp0
+
+
+def items():
+    """(patient, slidekey, source, opener-arg) per slide"""
+    L = []
+    if DS == 'cptac':      # one directory per DICOM series: <PatientID>/<SeriesInstanceUID>/*.dcm
+        for d in sorted(glob.glob(f'{E}/cptac_coad/dcm/*/*/')):
+            fs = sorted(glob.glob(d + '*.dcm'), key=os.path.getsize)
+            if fs: L.append((d.split('/')[-3], '%08x' % zlib.crc32(d.split('/')[-2].encode()), d, fs[-1]))
+    elif DS == 'orionfull':
+        for f in sorted(glob.glob(f'{E}/orion_full/he/**/*registered.ome.tif', recursive=True)):
+            c = re.search(r'CRC\d+', f); L.append((c.group(0) if c else os.path.basename(f)[:12], 'HE', f, f))
+    elif DS == 'impress':
+        for f in sorted(glob.glob(f'{E}/impress/slides/*/*_HE.svs')):
+            arm = 'H' if 'HER2' in f else 'T'; L.append((arm + os.path.basename(f).split('_')[0], 'HE', f, f))
+    elif DS == 'hancock':  # slides stay inside the archives; one member at a time is unpacked, tiled and removed
+        for z in sorted(glob.glob(f'{E}/hancock/WSI_PrimaryTumor_*.zip')):
+            if 'Annotations' in z: continue
+            site = os.path.basename(z)[len('WSI_PrimaryTumor_'):-4].replace('_', '')
+            try:
+                for n in zipfile.ZipFile(z).namelist():
+                    if n.endswith('/') or n.lower().rsplit('.', 1)[-1] not in ('svs', 'tif', 'tiff', 'ndpi', 'mrxs'): continue
+                    d = re.findall(r'\d+', os.path.basename(n)); L.append((d[-1] if d else os.path.basename(n), site, f'{z}::{n}', (z, n)))
+            except Exception as e:
+                print('ZIP_ERR', z, e, flush=True)
+    return L
+
+
+def one(it):
+    pat, sk, src, arg = it; key = f'{pat}__{sk}'; done = f'{OUT}/../done/{key}.txt'
+    if os.path.exists(done): return it[:3] + tuple(open(done).read().split())
+    tmp = None
+    try:
+        if DS == 'hancock':
+            tmp = f'{E}/hancock/tmp_x/{key}'; os.makedirs(tmp, exist_ok=True)
+            arg = zipfile.ZipFile(arg[0]).extract(arg[1], tmp)   # CRC-checked
+        R = TF(arg) if DS == 'orionfull' else OS(arg)
+        n, mpp = tile(R, key); open(done, 'w').write(f'{n} {mpp:.4f} {R.mpp:.4f}')
+        return it[:3] + (n, mpp, R.mpp)
+    except Exception as e:
+        return it[:3] + ('ERR', str(e)[:150], '')
+    finally:
+        if tmp: shutil.rmtree(tmp, ignore_errors=True)
+
+
+if __name__ == '__main__':
+    os.makedirs(f'{OUT}/../done', exist_ok=True); L = items(); print(DS, 'slides', len(L), flush=True)
+    P = int(os.environ.get('P', 64)); P = min(P, {'orionfull': 6, 'hancock': 40}.get(DS, P)); rows = []
+    with Pool(P, maxtasksperchild=4) as p:
+        for k, r in enumerate(p.imap_unordered(one, L)):
+            rows.append(r)
+            if k % 50 == 0 or r[3] == 'ERR': print(k, r, flush=True)
+    with open(f'{W}/datasets/{DS}/manifest.csv', 'w', newline='') as f:
+        w = csv.writer(f); w.writerow(['patient', 'slidekey', 'source', 'tiles', 'mpp_used', 'mpp_file']); w.writerows(rows)
+    G = sorted(glob.glob(f'{OUT}/*.png')); open(f'{W}/datasets/{DS}/png05_list.txt', 'w').write('\n'.join(G) + '\n')
+    print('slides', len(rows), 'errors', sum(r[3] == 'ERR' for r in rows), 'tiles', len(G), 'TILES_END')
