@@ -80,7 +80,8 @@ def items():
             try:
                 for n in zipfile.ZipFile(z).namelist():
                     if n.endswith('/') or n.lower().rsplit('.', 1)[-1] not in ('svs', 'tif', 'tiff', 'ndpi', 'mrxs'): continue
-                    d = re.findall(r'\d+', os.path.basename(n)); L.append((d[-1] if d else os.path.basename(n), site, f'{z}::{n}', (z, n)))
+                    b = os.path.basename(n).rsplit('.', 1)[0]; d = re.search(r'(\d+)([^\d]*)$', b)   # PrimaryTumor_HE_036_a -> patient 036, block a
+                    L.append((d.group(1) if d else b, site + re.sub(r'[^A-Za-z0-9]', '', d.group(2) if d else ''), f'{z}::{n}', (z, n)))
             except Exception as e:
                 print('ZIP_ERR', z, e, flush=True)
     return L
@@ -98,7 +99,7 @@ def one(it):
         n, mpp = tile(R, key); open(done, 'w').write(f'{n} {mpp:.4f} {R.mpp:.4f}')
         return it[:3] + (n, mpp, R.mpp)
     except Exception as e:
-        return it[:3] + ('ERR', str(e)[:150], '')
+        return it[:3] + ('ERR', str(e)[-220:], '')
     finally:
         if tmp: shutil.rmtree(tmp, ignore_errors=True)
 
