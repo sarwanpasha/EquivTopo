@@ -37,6 +37,51 @@ class TF:  # pyramidal OME-TIFF (RGB H&E): full-resolution level held in memory
         return o
 
 
+class DC:  # DICOM WSI series read frame by frame (for JPEG YBR_FULL_422 series that OpenSlide 4.0 rejects)
+    def __init__(self, d):
+        import pydicom
+        self.L = []
+        for f in glob.glob(d + '*.dcm'):
+            h = pydicom.dcmread(f, stop_before_pixels=True)
+            if 'VOLUME' in list(h.get('ImageType', [])) and h.get('TotalPixelMatrixColumns'): self.L.append((int(h.TotalPixelMatrixColumns), f, h))
+        self.L.sort(key=lambda t: -t[0]); w, f, h = self.L[0]; self.dim = (w, int(h.TotalPixelMatrixRows)); self.c = {}
+        try: self.mpp = float(h.SharedFunctionalGroupsSequence[0].PixelMeasuresSequence[0].PixelSpacing[0]) * 1000
+        except Exception: self.mpp = 0
+    def lev(self, k):
+        if k not in self.c:
+            import pydicom
+            from pydicom.encaps import generate_frames
+            ds = pydicom.dcmread(self.L[k][1]); n = int(ds.get('NumberOfFrames', 1)); fr = list(generate_frames(ds.PixelData, number_of_frames=n))
+            tw, th = int(ds.Columns), int(ds.Rows); nc = -(-int(ds.TotalPixelMatrixColumns) // tw)
+            if str(ds.get('DimensionOrganizationType', '')) == 'TILED_FULL' or 'PerFrameFunctionalGroupsSequence' not in ds:
+                pos = {(i % nc, i // nc): i for i in range(n)}
+            else:
+                pos = {}
+                for i, g in enumerate(ds.PerFrameFunctionalGroupsSequence):
+                    q = g.PlanePositionSlideSequence[0]
+                    pos[((int(q.ColumnPositionInTotalImagePixelMatrix) - 1) // tw, (int(q.RowPositionInTotalImagePixelMatrix) - 1) // th)] = i
+            self.c = {k: (fr, pos, tw, th, int(ds.TotalPixelMatrixColumns), int(ds.TotalPixelMatrixRows))}   # one level in memory at a time
+        return self.c[k]
+    def region(self, k, x, y, w, h):
+        fr, pos, tw, th, W_, H_ = self.lev(k); o = np.full((h, w, 3), 255, np.uint8)
+        for ty in range(max(y, 0) // th, min(y + h, H_ - 1) // th + 1):
+            for tx in range(max(x, 0) // tw, min(x + w, W_ - 1) // tw + 1):
+                i = pos.get((tx, ty))
+                if i is None: continue
+                t = cv2.imdecode(np.frombuffer(fr[i], np.uint8), cv2.IMREAD_COLOR)
+                if t is None: raise RuntimeError('frame decode failed')
+                t = t[..., ::-1]; X, Y = tx * tw - x, ty * th - y
+                x0, y0, x1, y1 = max(X, 0), max(Y, 0), min(X + t.shape[1], w), min(Y + t.shape[0], h)
+                if x1 > x0 and y1 > y0: o[y0:y1, x0:x1] = t[y0 - Y:y1 - Y, x0 - X:x1 - X]
+        return o
+    def thumb(self):
+        k = max(i for i, t in enumerate(self.L) if t[0] >= min(self.dim[0] // 64, self.L[-1][0]) and (t[0] >= self.dim[0] // 64 or i == 0))
+        a = self.region(k, 0, 0, self.L[k][0], int(self.L[k][2].TotalPixelMatrixRows))
+        return cv2.resize(a, (self.dim[0] // 64, self.dim[1] // 64), interpolation=cv2.INTER_AREA)
+    def read(self, x, y, side):
+        return self.region(0, x, y, side, side)
+
+
 def tile(R, key):
     """identical selection rule to cscc_tiles.py"""
     mpp0 = R.mpp if 0.05 < R.mpp < 2 else 0.25
@@ -95,7 +140,12 @@ def one(it):
         if DS == 'hancock':
             tmp = f'{E}/hancock/tmp_x/{key}'; os.makedirs(tmp, exist_ok=True)
             arg = zipfile.ZipFile(arg[0]).extract(arg[1], tmp)   # CRC-checked
-        R = TF(arg) if DS == 'orionfull' else OS(arg)
+        if DS == 'orionfull': R = TF(arg)
+        else:
+            try: R = OS(arg)
+            except Exception:
+                if DS != 'cptac': raise
+                R = DC(src)
         n, mpp = tile(R, key); open(done, 'w').write(f'{n} {mpp:.4f} {R.mpp:.4f}')
         return it[:3] + (n, mpp, R.mpp)
     except Exception as e:
