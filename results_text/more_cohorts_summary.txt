@@ -1,0 +1,24 @@
+Four further cohorts (prereg_more.txt + addenda 1, 2). Feature: lymphocyte-containing epithelial rings per 100 epithelial cells.
+One-sided p in the pre-specified direction; Holm over the four primary tests.
+
+PRIMARY TESTS                                                         estimate              p (one-sided)   Holm
+(D) HANCOCK overall survival, Cox adj. age/pT/pN/site (n=548, 161 d)  HR/SD 0.86 [0.73,1.02]  0.038           0.15
+(C) IMPRESS pCR, van Elteren stratified by arm (n=125)                z=1.13                  0.13            0.39
+(A) CPTAC-COAD MSI-H vs MSS, Mann-Whitney (14 vs 48)                  AUC 0.560               0.25            0.51
+(B) Orion-CRC progression-free survival, Cox (n=40, 25 events)        HR/SD 0.87 [0.58,1.31]  0.26            0.51
+None of the four is significant after Holm correction.
+
+SECONDARY / SENSITIVITY
+HANCOCK  OS unadjusted HR 0.94 [0.81,1.09] (n=699); recurrence adj. HR 0.81 [0.67,0.98] p=0.016;
+         Spearman with tumour-centre TMA CD8 density rho=0.336 (n=687, p=1.5e-19), CD3 density rho=0.216 (n=661).
+         Lymphocyte fraction: OS adj. HR 0.67 [0.56,0.81]; CD8 density rho=0.387.
+IMPRESS  logistic pCR ~ rings + arm: OR/SD 1.37 [0.93,2.04] p=0.057; + lymphocyte fraction: 1.52 [1.00,2.31] p=0.024.
+         HER2-positive AUC 0.515 (p=0.42); triple-negative AUC 0.602 (p=0.086). Lymphocyte fraction pooled p=0.022.
+         Exploratory, pathologist CD8-intratumoral: rings AUC 0.545 (HER2), rho=0.148 (TNBC, p=0.25);
+         lymphocyte fraction AUC 0.750 (p=0.003), rho=0.571 (p=1e-6).
+CPTAC    logistic MSI-H ~ rings + lymphocyte fraction: OR/SD 1.50 [0.76,2.97] p=0.12. Tumour-marked slides only: AUC 0.519.
+         Spearman with RNA cytotoxic score (5 genes, n=63) rho=0.313 p=0.013 (single-lymphocyte rings 0.394 p=0.0014);
+         lymphocyte fraction rho=0.146 p=0.25. CD8A protein (n=27) rho=0.300 p=0.13.
+         Only 62 of 134 imaged patients have an MSI label in cBioPortal.
+Orion    PFSCensor as event: HR 0.87 [0.58,1.31]. Lymphocyte fraction HR 0.63 [0.40,1.01] p=0.026 one-sided.
+Breast and head-and-neck tissue are outside the nucleus classifier's training domain (lymphocyte class 37-47% of nuclei).
