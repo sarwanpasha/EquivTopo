@@ -1,0 +1,11 @@
+Addendum 2 to prereg_more.txt, written 2026-12-31 after segmentation and ring features were computed but before any feature
+has been compared with any label of these cohorts (looked at: label table schemas and label counts only).
+Tiles that crashed the segmenter twice were skipped (CPTAC 181 of 4421, Orion 19 of 480, IMPRESS 25 of 1507, HANCOCK 145 of 8508).
+(A) CPTAC-COAD labels from cBioPortal study coad_cptac_2019: MSI_STATUS (24 MSI-H, 81 MSS). IFNG is absent from the released
+    RNA matrix, so the RNA score is the mean z-score of the other five genes (log2(x+1)). CD8A protein exists for about 60 samples.
+(C) IMPRESS labels from cohort_meta.xlsx: pCR (HER2-positive 38 of 62, triple-negative 27 of 64). The exploratory CD8 comparison uses
+    the pathologists' CD8-intratumoral score of the paired IHC given in the same table (HER2 arm: >= 10% yes/no; TNBC arm: percent),
+    not an image-derived measure.
+(D) HANCOCK: death = survival_status deceased, time = days_to_last_information; recurrence = yes with days_to_recurrence, otherwise
+    censored at last information. pT and pN enter as their leading digit; sites with fewer than 20 patients share the reference level.
+    CD3 density is reported next to CD8 density as an additional secondary correlation.
