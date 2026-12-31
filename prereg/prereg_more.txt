@@ -19,3 +19,4 @@ training domain and are flagged as such.
     overall survival (Cox adjusted for age, pT, pN and primary site; hazard ratio < 1). Secondary: lower recurrence; positive Spearman
     correlation with the CD8 cell density of the tissue microarrays (tumour centre) as released by the dataset authors.
 Multiplicity: the four primary tests are reported with Holm correction alongside the uncorrected values.
+Mon Dec 28 04:42:50 PM CST 2026

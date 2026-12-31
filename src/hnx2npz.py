@@ -35,13 +35,14 @@ def run(ds):
         out = f"{D}/{ds}/nuclei/{name}.npz"
         if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(f):
             continue
-        J = json.load(open(f))
+        try: J = json.load(open(f))
+        except Exception: print("bad json", f, flush=True); continue
         if not J:
             continue
         cls = np.array([int(v[0]) for v in J.values()]) - 1
         pos = np.array([[float(v[1][2]), float(v[1][1])] for v in J.values()])
         parts = name.split("__")
-        if ds in ("tcga", "stad", "esca", "paad", "ucec", "orion", "surgen", "cscc"):
+        if ds in ("tcga", "stad", "esca", "paad", "ucec", "orion", "surgen", "cscc", "cptac", "orionfull", "impress", "hancock"):
             label, split, group = "", "", parts[0]
         elif ds == "bach":
             label, split, group = parts[0], "", parts[1]
