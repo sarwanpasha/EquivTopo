@@ -1,0 +1,13 @@
+Discovery / validation design, written 2026-12-31 before any TCGA-HNSC slide, label or outcome has been downloaded or looked at.
+Motivation: in the cohorts analysed so far, lymphocyte-containing epithelial rings did not predict outcome beyond plain lymphocyte
+fraction in any pre-specified test. Those results stand and stay in the paper.
+Discovery (EXPLORATORY, HANCOCK, head and neck squamous cell carcinoma, already analysed): four fixed candidates
+  ring_lym_p100, ring_single_lym_p100, enc_lym_share (share of lymphocytes lying inside epithelial rings), ring_lym_share (share of
+  rings containing a lymphocyte)
+are scored in a Cox model of overall survival containing age, pT, pN, site and lymphocyte fraction; the candidate with the smallest
+one-sided p (hazard ratio < 1) on patients with odd id is selected (hancock_discover.py writes selected_feature.txt) and frozen.
+Validation (CONFIRMATORY, one test, one look): TCGA-HNSC diagnostic slides, same frozen pipeline (12 tiles per slide, HoVer-NeXt,
+  hole_fill). Primary hypothesis: the selected feature per SD is associated with longer overall survival in a Cox model that also
+  contains lymphocyte fraction, age and stage (hazard ratio < 1, one-sided alpha 0.05). Reported whatever the outcome; if it fails,
+  the paper says so and no further candidate is tried on TCGA-HNSC.
+Secondary (reported, not used for claims): the same model without lymphocyte fraction; disease-specific survival; HPV-stratified.
