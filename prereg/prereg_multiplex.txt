@@ -1,0 +1,13 @@
+Multiplexed-imaging plan, written 2026-12-31 before any file of the lung (Sorin 2023) or breast (Danenberg 2022) release was downloaded.
+Seen: the papers' abstracts, file sizes, and published results of two graph models on the lung data.
+Method: composition-free enclosure matrix (src/enclosure.py). Z[A,B] counts regions completely walled by A-cells that contain a B-cell,
+standardised against 100 relabellings of the same positions with the same type counts. Control: the edge-contact matrix, same null.
+LUNG (discovery and benchmark). Endpoint as published: death within 36 months versus follow-up beyond 36 months; patients censored
+earlier are excluded. 5-fold cross-validation, 20 repeats, identical folds for all models, L2 logistic regression with inner tuning.
+Walls: cancer cells and endothelial cells only; enclosed types: all. Stage I-II versus III-IV.
+  PRIMARY: AUROC(stage+composition+contact+enclosure) > AUROC(stage+composition+contact), Nadeau-Bengio corrected, one-sided 0.05.
+  Benchmark: published AUROC 0.703 (with stage) and 0.660 (without). A claim to beat them needs the public code of that model re-run on
+  our folds; comparing with a published mean from other folds is not enough.
+  Secondary, labelled exploratory: all cell types as walls; Cox model of overall survival.
+BREAST (confirmation, one look, only if the lung primary passes): the same blocks and code, overall survival, same contrast by C-index.
+If the lung primary fails it is reported, and the breast cohort stays untouched for a different written hypothesis.
