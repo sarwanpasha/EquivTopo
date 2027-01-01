@@ -22,3 +22,4 @@ CPTAC    logistic MSI-H ~ rings + lymphocyte fraction: OR/SD 1.50 [0.76,2.97] p=
          Only 62 of 134 imaged patients have an MSI label in cBioPortal.
 Orion    PFSCensor as event: HR 0.87 [0.58,1.31]. Lymphocyte fraction HR 0.63 [0.40,1.01] p=0.026 one-sided.
 Breast and head-and-neck tissue are outside the nucleus classifier's training domain (lymphocyte class 37-47% of nuclei).
+Orion, stage-adjusted (addendum 1): rings HR/SD 0.88 [0.59,1.31], one-sided p=0.26; stage HR 2.32, p=0.012 (n=40).

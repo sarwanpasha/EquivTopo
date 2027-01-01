@@ -1,0 +1,3 @@
+prereg_more_addendum1.txt says it was written "before any segmentation output ... exists". That is wrong. When it was saved
+(2026-12-28 23:44 CST) segmentation was running and had written nuclei for 159 CPTAC, 80 Orion and 160 IMPRESS tiles. No ring feature
+had been computed and no outcome had been related to anything. The original file is left unchanged.

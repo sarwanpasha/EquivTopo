@@ -1,0 +1,11 @@
+Addendum 1 to prereg_validation.txt, written 2026-12-31 before any TCGA-HNSC slide was downloaded.
+Seen so far of TCGA-HNSC: patient count and the marginal counts of OS status (219 deceased, 304 living) and HPV subtype, which the
+clinical fetch script prints. No feature exists, so nothing has been related to outcome.
+Discovery result (HANCOCK, exploratory): no candidate was significant on either half. Selected on odd ids: ring_single_lym_p100,
+HR/SD 0.87 [0.68,1.12], one-sided p=0.14; even ids 0.87 [0.69,1.10], p=0.118; all 0.85 [0.72,1.00], p=0.024 (lymphocyte fraction in
+the model). HANCOCK associations of this feature with survival were already known when the candidate list was written, so the
+odd/even split is not a clean internal replication.
+Frozen: ring_single_lym_p100; code validate_hnsc.py. Stage I-IV as a number; missing stage = median plus a missing indicator.
+The test is run only if >= 93% of tiles have nuclei, and only once. The generic post-processing job, which fits many outcome models,
+was removed from the queue for this cohort.
+Approximate power at one-sided 0.05 with 190-219 deaths: 0.72-0.78 if HR is 0.85, 0.42-0.47 if HR is 0.90.
