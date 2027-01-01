@@ -8,3 +8,9 @@ null is wrong for tissue whose composition differs by region, which is the norma
   exchanges only between cells with equal local wall density: +0.9 to +1.3 (nests)
 The lung effect (+0.395) is smaller than this artefact. The theorem is correct; its null model is too narrow for real tissue.
 TCGA-HNSC slides: 115 of the 127 missing ones have now been downloaded, 12 still fail.
+
+Region-restricted exchange (1500 simulated cells, nine nests, 50 tissues per row; mean z, t in brackets)
+  TRUE regions known: none planted -0.01 [-0.1]; planted +1.42 [11.3]; smaller nests, none planted -0.11 [-0.9]. Calibrated and powerful.
+  Regions inferred from the same cell types: ICM (86% correct) +1.36 [10.2]; Gibbs, three smoothness settings (88-95% correct)
+  -0.66, -1.09, -1.45 with none planted. Biased in either direction, also at 95% accuracy, because the regions are fitted to the labels tested.
+Conclusion: the test needs tissue regions from a source other than the cell types (annotation or an independent marker/mask).

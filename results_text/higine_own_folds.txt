@@ -1,0 +1,3 @@
+HiGINE re-run (released settings, seed 314, CPU) on its own five folds: AUROC 0.681 (sd 0.053; folds .735 .734 .616 .648 .671), C-index 0.627.
+Paper: 0.703 / 0.632. Its SVC and logistic baselines with stage: 0.674, 0.663, identical to the paper.
+Ours on those folds: 0.748 (without topology 0.704). Not a claim: see prereg_higine.txt for the comparison on ten repeated splits.
