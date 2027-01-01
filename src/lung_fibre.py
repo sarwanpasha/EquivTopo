@@ -3,11 +3,12 @@ import sys, os, glob, numpy as np; from multiprocessing import Pool; from scipy.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from fibre_test import fibre_z, lib
 ROOT = [d for d, s, f in os.walk(sys.argv[1]) if 'LUAD_IMC_CellType' in s][0]; N = ['Cancer', 'Endothelial', 'Lymphoid', 'Myeloid', 'Other']
 G = {'Cancer': 0, 'Endothelial cell': 1, 'B cell': 2, 'NK cell': 2, 'T other': 2, 'Tc': 2, 'Th': 2, 'Treg': 2, 'Alt MAC': 3, 'Cl MAC': 3, 'Cl Mo': 3, 'DCs cell': 3, 'Int Mo': 3, 'Mast cell': 3, 'Neutrophils': 3, 'Non-Cl Mo': 3}
+RM, MD = float(os.environ.get('RMAX', 40)), float(os.environ.get('MAXD', 0))
 def one(key):
     try:
         M = loadmat(f'{ROOT}/LUAD_IMC_Segmentation/{key}/nuclei_multiscale.mat')['nucleiOccupancyIndexed'].astype(int)
         pos = np.array(center_of_mass(M != 0, M, np.arange(1, M.max() + 1))); c = np.array([G.get(x[0], 4) if len(x) else 4 for x in loadmat(f'{ROOT}/LUAD_IMC_CellType/{key}.mat')['cellTypes'].squeeze()])
-        ok = ~np.isnan(pos[:, 0]); r = fibre_z(pos[ok], c[ok], 5, [0, 1], 99, 400, int(key[-3:])); r['key'] = key; return r
+        ok = ~np.isnan(pos[:, 0]); r = fibre_z(pos[ok], c[ok], 5, [0, 1], 99, 400, int(key[-3:]), RM, MD); r['key'] = key; return r
     except Exception as e: return dict(key=key, err=str(e)[:100])
 if __name__ == '__main__':
     lib(); keys = sorted(os.path.basename(f)[:-4] for f in glob.glob(ROOT + '/LUAD_IMC_CellType/LUAD_D*.mat'))

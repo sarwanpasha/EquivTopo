@@ -1,0 +1,10 @@
+Lung, contact-preserving enclosure test (prereg_fibre.txt; 416 tumours, no outcome used)
+  Cancer encloses lymphoid: observed 25.20, contacts expect 22.95, mean z +0.395, 56% of tumours > 0, Holm p=3.2e-6 (plain shuffle z -0.67)
+  Cancer encloses unclassified cells: 9.86 vs 11.53, z -0.584, Holm p=3e-15. The other six pairs: Holm p >= 0.07.
+The pre-specified criterion is met, BUT THE RESULT IS NOT CLAIMED as enclosure beyond pairwise contact. Simulations made afterwards show the
+null is wrong for tissue whose composition differs by region, which is the normal state of a tumour:
+  nine small nests in stroma, cells placed independently, no wall built: mean z +2.5 (t 25); two halves, nest and stroma: +1.0 to +1.2 (t 9)
+  exchanges only within 50 um: +1.8 (nests), +0.17 (halves); within 30 um: +0.10 but almost no power (planted +0.36)
+  exchanges only between cells with equal local wall density: +0.9 to +1.3 (nests)
+The lung effect (+0.395) is smaller than this artefact. The theorem is correct; its null model is too narrow for real tissue.
+TCGA-HNSC slides: 115 of the 127 missing ones have now been downloaded, 12 still fail.

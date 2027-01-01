@@ -1,0 +1,15 @@
+STATUS 2027-01-01: NOT RUN. ON HOLD. The null model fails for tissue with nests and stroma (see results_text/fibre_lung.txt).
+The breast cohort stays untouched until a null passes that simulation; a new plan will replace this one.
+
+Replication plan, written 2027-01-01 after the lung result and before the test was run on the breast cohort (seen: file names, column
+names, cell-type labels and their counts).
+Lung result (pre-specified, 416 tumours): cancer cells enclose lymphoid cells more often than contacts allow (25.2 versus 22.95 per
+tumour, mean z +0.395, Holm p=3.2e-6) and unclassified cells less often (9.9 versus 11.5, z -0.584, Holm p=3e-15); myeloid and
+endothelial cells do not deviate.
+PRIMARY (one look): in breast tumours (Danenberg 2022), epithelium encloses lymphoid cells more often than contacts allow: mean pooled z
+over patients > 0, one-sided t test at 0.05, one value per patient. Walls: is_epithelial. Lymphoid, myeloid, other: lists in breast_fibre.py.
+All eight pairs are reported two-sided with Holm correction. "Other" means unclassified cells in lung but mostly fibroblasts in breast, so
+that pair is not treated as a replication.
+Robustness, run on both cohorts and reported whatever the outcome: (a) exchanges only between cells within 100 um, which also keeps
+contacts approximately region by region and answers the objection that couplings differ between tumour nests and stroma; (b) edges up to 30 um.
+If (a) removes the effect, the finding is described as regional organisation and not as enclosure beyond pairwise contact.
