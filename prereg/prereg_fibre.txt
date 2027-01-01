@@ -1,0 +1,9 @@
+Pairwise-exact enclosure test, written 2027-01-01 before it was run on any real tissue.
+Question (no outcome used): in lung adenocarcinoma, do cancer cells or endothelium completely enclose other cells more or less often than
+any pairwise-contact model allows? Cells are grouped into cancer, endothelial, lymphoid, myeloid, other. Null: fibre_test.py, 99 samples.
+Primary: for each wall (cancer, endothelial) and each of the four other groups, mean pooled z over all tumours differs from zero
+(two-sided one-sample t test, Holm over the eight tests). The same statistic against plain shuffling is reported next to it.
+Simulation before this plan (1500 cells, 120 tissues each): with purely pairwise clustering, plain shuffling rejects 88% at 0.05 and the
+contact-preserving test 3.3%; with 12 planted closed walls they reject 100% and 81%.
+If anything survives, the same test is repeated once on the untouched breast cohort with the same grouping.
+The conditional test is due to Besag and Clifford (1989); what is new is its use for multi-type tissue graphs and for enclosure.
