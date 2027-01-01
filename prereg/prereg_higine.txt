@@ -1,0 +1,8 @@
+Head-to-head with HiGINE, written 2027-01-01 before any repeated-split HiGINE result exists.
+Seen: HiGINE re-run on its own five folds (released settings, seed 314, CPU): AUROC 0.681 (paper 0.703); ours on those folds 0.748, but
+stage+composition+contact without any topology already scores 0.704 there, and our models average only 0.672 on fresh splits.
+Design: lung IMC, 401 patients, 5-fold splits of repeats 0-9 of mx_eval.py (identical test patients for every method). HiGINE: released
+settings, its own validation rotation, patient score = mean softmax (as in the paper), stage included. Ours: FULL, unchanged.
+PRIMARY: mean AUROC(FULL) - AUROC(HiGINE) > 0, Nadeau-Bengio corrected over 50 folds, one-sided 0.05.
+Always reported with it: the same contrast for stage+composition+contact. If that control does as well as FULL, a win over HiGINE is a win
+for a simple linear model and is not credited to topology.
