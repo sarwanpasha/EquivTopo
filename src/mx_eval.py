@@ -18,11 +18,12 @@ def block(D, n, tr):   # z-score on training patients; each block is scaled to u
 
 def one(a):
     D, rep = a; y = D['y']; out = []
-    for f, (tr, te) in enumerate(StratifiedKFold(5, shuffle=True, random_state=rep).split(y, y)):
+    folds = StratifiedKFold(5, shuffle=True, random_state=rep).split(y, y) if rep >= 0 else [(np.flatnonzero((D['part'] >= 0) & (D['part'] != k)), np.flatnonzero(D['part'] == k)) for k in range(5)]
+    for f, (tr, te) in enumerate(folds):
         r = {}
         for n, bl in SETS.items():
             X = np.concatenate([block(D, b, tr) for b in bl], 1)
-            c = LogisticRegressionCV(Cs=np.logspace(-3, 2, 8), cv=StratifiedKFold(4, shuffle=True, random_state=rep), scoring='roc_auc', class_weight='balanced', max_iter=3000).fit(X[tr], y[tr])
+            c = LogisticRegressionCV(Cs=np.logspace(-3, 2, 8), cv=StratifiedKFold(4, shuffle=True, random_state=abs(rep)), scoring='roc_auc', class_weight='balanced', max_iter=3000).fit(X[tr], y[tr])
             r[n] = roc_auc_score(y[te], c.decision_function(X[te]))
         out.append(r)
     return out
@@ -37,3 +38,5 @@ if __name__ == '__main__':
     for lab, a, b in (('PRIMARY', 'FULL', 'stage+composition+contact'), ('secondary', 'composition+contact+enclosure', 'composition+contact')):
         d = np.array([r[a] - r[b] for r in O]); se = np.sqrt(d.var(ddof=1) * (1 / len(d) + 1 / 4))   # Nadeau-Bengio, test/train = 1/4
         print(f'{lab}: {a} minus {b} = {d.mean():+.4f}, one-sided p={tdist.sf(d.mean() / se, len(d) - 1):.3g}')
+    if 'part' in D:
+        v = one((D, -1)); print('published HiGINE folds (test parts 0-4), mean AUROC:', {n: round(float(np.mean([r[n] for r in v])), 3) for n in SETS})

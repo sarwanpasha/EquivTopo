@@ -1,0 +1,1 @@
+imc_5parts.csv is the published fold assignment from https://github.com/MIDA-group/HiGINE (MIT License, (c) its authors).

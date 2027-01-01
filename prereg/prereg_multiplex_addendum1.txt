@@ -1,0 +1,6 @@
+Addendum 1 to prereg_multiplex.txt, written 2026-12-31 while the lung download was still queued; no file of the release has been opened.
+Labels follow the public HiGINE code so results are comparable: patients followed 3 months or less, and patients without a stage, are also
+excluded. That release fixes 369 patients in five parts; the paper's text describes 401. Results are reported on our 20 repeated
+5-fold splits (the pre-specified test) and, descriptively, on the five published parts.
+Contact and enclosure use edges up to 40 um. Cells without a type are treated as type NONE. The analysis stops before any outcome
+comparison if fewer than 95% of patients can be processed, cell counts or cancer fractions are implausible, or published ids are missing.
