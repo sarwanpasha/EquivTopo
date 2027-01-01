@@ -1,0 +1,17 @@
+CONFIRMATORY TESTS (one look each). Both failed.
+1. TCGA-HNSC (prereg_validation.txt): single-lymphocyte rings per SD, overall survival, adjusted for lymphocyte fraction, age, stage:
+   HR 0.890 [0.752,1.053], one-sided p=0.087, n=328, 148 deaths. FAILED.
+   Secondary: without lymphocyte fraction 0.881 [0.745,1.042] p=0.069; disease-specific 0.944 [0.753,1.183]; HPV-stratified 0.901 [0.755,1.074].
+   DEVIATION: 127 of 472 slides failed to download (curl error 56) and this was not noticed before the test; the completeness gate covered
+   segmentation only. Power at 148 deaths: 0.63 (HR 0.85), 0.36 (HR 0.90). The look is spent. A completed-cohort estimate will be
+   reported as a sensitivity analysis only, never as a pass.
+2. Lung IMC (prereg_multiplex.txt), 401 patients, 84 deaths within 36 months, 20x5 folds:
+   stage+composition+contact AUROC 0.661 -> +enclosure 0.672, difference +0.011, one-sided p=0.35. FAILED. Breast stays untouched.
+   Secondary: composition+contact 0.595 -> +enclosure 0.655, +0.060, p=0.029 (not corrected). All cell types as walls: +0.005 / +0.017.
+   Published HiGINE parts (5 folds, 369 patients; favourable to every model): without stage 0.730, with stage 0.748;
+   stage+composition+contact alone already gives 0.704 there. HiGINE itself has not been re-run.
+EXPLORATORY: no single enclosure pair is significant family-wise (best: endothelium encloses Tc, AUC 0.577, p=0.26).
+   Cancer-walled entries correlate with cancer fraction (rho -0.36 to -0.78 for most): the zero-mean property holds under random
+   labelling only and does not make the feature independent of composition in real tissue.
+   Ring feature vs overall survival, same model, meta-analysis TCGA-HNSC+STAD+UCEC: HR 0.93 [0.84,1.03], p=0.17 two-sided.
+MISSING SLIDES in the earlier TCGA cohorts (same download error): STAD 27 of 442, UCEC 79 of 566, ESCA 9 of 158, PAAD 13 of 209, COADREAD 1 of 625.
