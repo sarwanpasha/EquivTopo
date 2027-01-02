@@ -1,0 +1,21 @@
+PLAN: COLON POLYP (Space-map Xenium, Han et al. 2026). ARE T CELLS THAT LOOK ENCLOSED BY EPITHELIUM ON A SECTION ENCLOSED IN THE STACK?
+Written 2 January 2027. Seen so far: cell-type counts, label scores, RNA counts, cells per section, nearest-neighbour distances, residual shifts of the
+epithelial density between sections (median about 9 um, including real tissue change). No enclosure or type adjacency has been computed on these data.
+SCOPE     One tubular adenoma from one patient. Whatever the result, it is a statement about this polyp, not about patients or cancers.
+SECTIONS  3-22 primary (the authors' model; a 30 um gap follows section 22); 23-32 reported as a second block of the SAME polyp, not as replication.
+TYPES     Wall = 12 epithelial types. T cells = CD8+, CD4+, Naive T, Tregs, ILCs. A start cell needs label score >= 0.5 and >= 10 transcripts.
+SECTION   Delaunay, edges <= 40 um. Enclosed: the cell's cluster of adjacent non-epithelial profiles on its own section has <= 10 profiles. Cells within
+          30 um of the tissue edge and sections within 4 of the block ends (2 in the short block) are not used.
+STACK     Profiles on neighbouring sections are linked when <= 10 um apart. Open = the stack cluster has >= 200 profiles.
+STRICT    Non-epithelial profiles without a confident label are treated as epithelium when looking for an opening.
+ERROR     Measured on simulated stacks (examples/polyp3d_sweep.py), alignment error 4-9 um, 30-50% uncertain labels, link 10 um: a T cell touching stroma is
+          called open in 0.83-0.99 (ordinary) and 0.51-0.84 (strict); with one cell between, 0.29-0.39 and 0.13-0.24; buried, <= 0.03.
+DECISION  (95% interval from a bootstrap of 200 um tiles)
+          MOSTLY OPEN    lower limit of the STRICT share > 0.62 (= 0.24 + 0.5 x 0.76: more than half truly open even if every sealed cell had the worst
+                         false rate and every open cell were found) AND strict share above the control (every other section moved 60 um), interval > 0.
+          MOSTLY SEALED  upper limit of the ORDINARY share < 0.41 (= 0.5 x 0.83).
+          otherwise INCONCLUSIVE.  Fewer than 200 enclosed T cells: inconclusive.
+KNOWN WEAK POINTS  Epithelial cells mislabelled as T cells push towards sealed; stromal profiles inside epithelium push towards open.
+NOT USED  CODEX sigmoid: its T cells share a label with nerve, smooth muscle, goblet and Paneth cells. CODEX duodenum: no labels.
+          Deep-STARmap skin: CD3E in under 3% of cells; too few confident T cells for a primary test.
+ONE RUN   src/polyp3d.py as committed with this plan.
