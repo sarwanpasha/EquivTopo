@@ -22,3 +22,20 @@ share from 0.59 to 0.76, and 10% to 0.89. Adding flips, as listed under ROBUSTNE
 STRICT OPEN  Cells without clear evidence of being non-epithelial (epithelial signal above half the epithelial gate, or no positive non-epithelial
       marker) are treated as epithelium in 3D ONLY; the section result is unchanged. A lymphocyte is strictly open if it is still open.
       The claim needs the strict-open share to exceed 0.5 as well. If only the ordinary share does, the result is reported as inconclusive.
+
+ADDENDUM 2, 2 January 2027. Seen so far: file lists, mask shapes, cell sizes, marker distributions and marker rank correlations (src/imc3d_gate.py).
+No adjacency, neighbourhood or enclosure of any kind has been computed on these data.
+GEOMETRY  Main 304 um deep, Second 184 um, LVIBlood 66 um, LVILymph 32 um. The plan assumed every model was thick; the two models from other patients
+          are not. The requirement of support from another patient is kept. In thin models a cluster touching only the top or bottom is never called
+          open: open means a cluster of >= 20 cells that reaches the LATERAL border inside the slab (an opening seen in a thin slab is a real one,
+          a missing one proves nothing). Only the middle section is used there. If no thin model has 30 section-enclosed lymphocytes the claim is
+          limited to ONE PATIENT and worded so; Second cannot replace another patient.
+GATES     (2-group cut on log counts, as printed by imc3d_gate.py; full list in CFG of src/imc3d_enclosure.py)
+          epithelial: panCK above its cut (Main 4.85, Second 8.15, Blood 4.25, Lymph 0.32).
+          lymphocyte: not epithelial, pan-leukocyte marker above its cut (CD45; CD45RO_RA in Lymph; not measured per cell in Blood) and CD3, CD20 or CD8a
+          above its cut. A marker whose cut puts half of all cells or more above it is background and not used (CD20 and CD8a in Second, CD20 in
+          Lymph); CD20 in Blood has no cut.
+STRICT    Non-epithelial cells are set to epithelium in 3D when panCK is above HALF its cut, or E/P-cadherin is above its cut, or no lymphoid, stromal,
+          endothelial or myeloid marker is positive.
+ADDED SECONDARY  how thick a slab must be before the section ring opens; the same measurement after types are mixed at random over the same cells.
+CODE      src/imc3d_enclosure.py as committed with this addendum; checked on synthetic volumes only. One run.
