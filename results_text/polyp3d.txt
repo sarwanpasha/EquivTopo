@@ -1,0 +1,11 @@
+COLON POLYP, ENCLOSURE IN SERIAL SECTIONS (prereg_polyp.txt; one run, code f06d40f). Transcribed from the run output. Link 10 um unless stated.
+Sections 3-22: 1,814,457 cells, epithelial 0.601, 140,025 T cells (76,874 confident), 0.496 of non-epithelial cells without a confident label
+  section-enclosed confident T cells 1,276 (0.029 of eligible)
+  ORDINARY open 0.730 [0.695, 0.765]   STRICT open 0.447 [0.412, 0.485]   CONTROL (sections moved) 0.313; strict minus control [+0.088, +0.179]
+  strict by link 6/8/12 um: 0.188 / 0.328 / 0.566; edge 25 um 0.444; open = 50+ 0.461, 1000+ 0.445; single cells 0.383; CD8+ 0.485; B and plasma 0.436;
+  all non-epithelial 0.470; stricter labels 0.037 (n = 405)
+  one-step opening, single T cells 0.396 vs interior epithelial cells 0.279 (descriptive, no interval)
+Sections 23-32, same polyp: enclosed 666; ordinary 0.694 [0.643, 0.742]; strict 0.389 [0.335, 0.443]; control 0.282; difference [+0.051, +0.165]
+VERDICT  INCONCLUSIVE by the locked rule: strict lower limit 0.412 is not above 0.62; ordinary upper limit 0.765 is not below 0.41.
+Correcting the two shares with the simulated error ranges gives a true open share anywhere from about 0.35 to 0.83 (post hoc, a guide only).
+Limits: half of the non-epithelial labels are not confident, and the answer depends strongly on the link distance and label threshold.
