@@ -1,0 +1,35 @@
+TUMOUR OUTLINES AND FIXED-WALL OCCUPANCY TESTS (simulation; the only real-data step is a geometry check with no enclosure and no outcome)
+
+1. Labels exchanged within bands of distance to an INDEPENDENT outline, 200 tissues per scenario. errX = outline error SD in um.
+no regions        in/out only 0.010 z-0.14 t-2.3 | bands,err0 0.025 z-0.14 t-2.3 | bands,err5 0.015 z-0.12 t-2.1 | bands,err10 0.035 z-0.11 t-1.8 | bands,err20 0.020 z-0.12 t-1.9
+nests             in/out only 0.025 z+0.05 t+0.9 | bands,err0 0.040 z+0.06 t+1.0 | bands,err5 0.100 z+0.38 t+5.9 | bands,err10 0.205 z+0.83 t+12.6 | bands,err20 0.555 z+1.97 t+26.3
+small nests       in/out only 0.035 z+0.01 t+0.2 | bands,err0 0.040 z+0.02 t+0.4 | bands,err5 0.055 z+0.25 t+4.3 | bands,err10 0.165 z+0.75 t+11.3 | bands,err20 0.485 z+1.77 t+21.6
+gradient          in/out only 0.150 z+0.64 t+9.3 | bands,err0 0.040 z-0.01 t-0.1 | bands,err5 0.055 z+0.10 t+1.4 | bands,err10 0.080 z+0.27 t+4.0 | bands,err20 0.185 z+0.81 t+11.5
+three regions     in/out only 0.030 z+0.06 t+1.1 | bands,err0 0.050 z+0.08 t+1.2 | bands,err5 0.085 z+0.35 t+5.4 | bands,err10 0.150 z+0.69 t+10.7 | bands,err20 0.410 z+1.56 t+21.5
+clustered within  in/out only 0.000 z-0.81 t-13.5 | bands,err0 0.015 z-0.27 t-4.7 | bands,err5 0.020 z-0.17 t-2.9 | bands,err10 0.020 z-0.04 t-0.7 | bands,err20 0.090 z+0.27 t+4.0
+WALLS PLANTED     in/out only 0.330 z+1.32 t+21.4 | bands,err0 0.355 z+1.31 t+20.7 | bands,err5 0.475 z+1.61 t+24.1 | bands,err10 0.610 z+2.09 t+29.7 | bands,err20 0.910 z+3.28 t+41.0
+
+Fixes gradual borders when the outline is right; 10 um error already gives 15-20% false alarms on nests.
+
+2. Outline DERIVED from the epithelial labels (run stopped after three scenarios because it already failed)
+no regions        R10: bands 0.050 z+0.21 t+3.6; refit 0.065 z+0.15 t+2.2; err 16um | R15: bands 0.030 z-0.13 t-2.3; refit 0.050 z-0.01 t-0.2; err 19um | R25: bands 0.010 z-0.40 t-7.2; refit 0.020 z-0.07 t-1.3; err 27um
+nests             R10: bands 0.275 z+1.03 t+15.9; refit 0.170 z+0.46 t+6.5; err 5um | R15: bands 0.140 z+0.72 t+11.5; refit 0.095 z+0.28 t+3.9; err 6um | R25: bands 0.100 z+0.51 t+8.1; refit 0.055 z+0.14 t+2.1; err 10um
+small nests       R10: bands 0.205 z+0.95 t+16.3; refit 0.205 z+0.52 t+7.5; err 6um | R15: bands 0.165 z+0.76 t+13.0; refit 0.155 z+0.39 t+5.7; err 7um | R25: bands 0.210 z+0.93 t+14.0; refit 0.170 z+0.50 t+6.8; err 14um
+
+3. Published breast epithelial masks (794 images): median 78 components and 54.5 small holes per image; mean agreement with the
+epithelial cell label 0.88; 3,649 of 493,947 non-epithelial cells sit in small mask holes. The masks resolve single cells, so they
+are not independent of the labels. Not used for a test. The lung download contains cell masks but no stain images.
+
+4. Occupancy test: wall cells fixed, enclosed non-wall cells matched to open ones with similar epithelial surroundings.
+Designs were developed on seeds 50000 and 51000. Fresh check, 1000 tissues per scenario:
+no regions        match3+contact: excess -0.01 t-0.1 | caliper.5: excess -0.07 t-0.8 used 22 | caliper.25: excess -0.05 t-1.0 used 7 | caliper.25 open-neighbour count: excess -0.14 t-1.6 used 22
+nests             match3+contact: excess +1.33 t+6.5 | caliper.5: excess +0.59 t+3.9 used 27 | caliper.25: excess +0.08 t+1.3 used 6 | caliper.25 open-neighbour count: excess +0.44 t+3.6 used 21
+small nests       match3+contact: excess +0.24 t+2.6 | caliper.5: excess -0.00 t-0.1 used 3 | caliper.25: excess +0.01 t+0.8 used 0 | caliper.25 open-neighbour count: excess +0.05 t+1.4 used 2
+gradient          match3+contact: excess +0.70 t+4.6 | caliper.5: excess +0.48 t+4.2 used 29 | caliper.25: excess +0.06 t+0.9 used 9 | caliper.25 open-neighbour count: excess +0.42 t+4.0 used 25
+three regions     match3+contact: excess +0.52 t+2.6 | caliper.5: excess +0.20 t+1.3 used 27 | caliper.25: excess +0.01 t+0.2 used 6 | caliper.25 open-neighbour count: excess +0.11 t+1.0 used 21
+clustered within  match3+contact: excess +1.64 t+16.2 | caliper.5: excess +0.17 t+3.5 used 3 | caliper.25: excess +0.01 t+0.6 used 1 | caliper.25 open-neighbour count: excess +0.10 t+3.4 used 1
+WALLS PLANTED     match3+contact: excess +5.64 t+24.7 | caliper.5: excess +0.85 t+5.0 used 28 | caliper.25: excess +0.02 t+0.2 used 7 | caliper.25 open-neighbour count: excess +0.81 t+6.5 used 20
+
+READING: loose matching finds planted walls (+5.64 cells, t 24.7) but has false excess on nests (+1.33, t 6.5) and clustered tissue
+(+1.64, t 16.2). The strictest caliper has no detectable false excess and no power (+0.02, t 0.2). No design tried is both valid and
+useful. This is consistent with a limit on separating local structure from unknown composition within a single section.
