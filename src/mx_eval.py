@@ -24,7 +24,8 @@ def one(a):
         for n, bl in SETS.items():
             X = np.concatenate([block(D, b, tr) for b in bl], 1)
             c = LogisticRegressionCV(Cs=np.logspace(-3, 2, 8), cv=StratifiedKFold(4, shuffle=True, random_state=abs(rep)), scoring='roc_auc', class_weight='balanced', max_iter=3000).fit(X[tr], y[tr])
-            r[n] = roc_auc_score(y[te], c.decision_function(X[te]))
+            t = te[~np.isin(D['pid'][te], D['skip'])] if 'skip' in D else te   # test patients that a compared method cannot score
+            r[n] = roc_auc_score(y[t], c.decision_function(X[t]))
         out.append(r)
     return out
 

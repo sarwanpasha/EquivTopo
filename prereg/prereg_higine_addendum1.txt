@@ -1,0 +1,4 @@
+Addendum 1 to prereg_higine.txt, written 2027-01-01 before any repeated-split score of HiGINE was computed.
+The first comparison job stopped at its check that both methods score the same test patients. HiGINE's released settings produce no graph
+for two of the 401 patients (ids 1015 and 1020; 610 and 1139 cells; both alive beyond 36 months). Every method is therefore scored on the
+same 399 test patients. Training folds, models and the primary contrast are unchanged. All other patients and all labels agree.
