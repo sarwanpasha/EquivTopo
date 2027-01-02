@@ -1,0 +1,38 @@
+no regions        K2 0.00 -0.19(-1.5) | K3 0.05 -0.21(-1.8) | K4 0.03 -0.11(-0.8) | tile200 0.00 +0.06(0.4) | tile100 0.00 +0.03(0.2) | tile50 0.03 -0.02(-0.1)
+nests             K2 0.03 +0.08(0.5) | K3 0.00 +0.09(0.9) | K4 0.03 +0.23(1.7) | tile200 0.97 +5.53(17.8) | tile100 0.72 +2.78(14.4) | tile50 0.38 +1.42(9.0)
+small nests       K2 0.07 +0.19(1.1) | K3 0.07 +0.05(0.4) | K4 0.07 +0.14(1.0) | tile200 0.95 +5.30(14.1) | tile100 0.68 +2.77(12.0) | tile50 0.38 +1.37(8.0)
+gradient          K2 0.10 +0.17(1.1) | K3 0.03 +0.42(3.1) | K4 0.07 +0.34(2.2) | tile200 0.75 +2.54(15.2) | tile100 0.38 +1.46(9.7) | tile50 0.15 +0.70(5.0)
+three regions     K2 0.00 -0.09(-0.6) | K3 0.03 -0.03(-0.2) | K4 0.03 +0.12(0.8) | tile200 0.90 +4.64(17.4) | tile100 0.68 +2.29(12.0) | tile50 0.28 +1.12(7.3)
+clustered within  K2 0.03 -0.72(-5.0) | K3 0.03 -0.48(-3.5) | K4 0.07 -0.56(-3.5) | tile200 0.23 +1.03(7.0) | tile100 0.00 +0.13(1.3) | tile50 0.00 -0.12(-1.2)
+WALLS PLANTED     K2 0.15 +0.96(5.8) | K3 0.47 +1.23(7.8) | K4 0.28 +1.15(7.5) | tile200 1.00 +6.41(23.7) | tile100 0.95 +3.77(21.0) | tile50 0.88 +2.72(15.2)
+
+2. K=3 chosen after seeing (1), then checked on 200 fresh tissues per scenario
+no regions        reject 0.045 (se 0.015)  z -0.03 t -0.6
+nests             reject 0.070 (se 0.018)  z +0.12 t +1.6
+small nests       reject 0.055 (se 0.016)  z +0.05 t +0.8
+gradient          reject 0.090 (se 0.020)  z +0.37 t +5.7
+three regions     reject 0.035 (se 0.013)  z -0.17 t -2.3
+clustered within  reject 0.000 (se 0.000)  z -0.52 t -8.2
+WALLS PLANTED     reject 0.305 (se 0.033)  z +1.22 t +17.3
+
+3. Smooth composition fields, 100 new tissues per scenario (development, not a confirmation)
+no regions        soft3 0.00 z-0.16 t-2.0 | kern20 0.03 z-0.16 t-1.9 | kern30 0.02 z-0.13 t-1.6 | kern45 0.02 z-0.06 t-0.8
+nests             soft3 0.07 z+0.08 t+0.8 | kern20 0.22 z+0.98 t+9.7 | kern30 0.36 z+1.46 t+13.3 | kern45 0.67 z+2.52 t+18.0
+small nests       soft3 0.09 z+0.12 t+1.1 | kern20 0.23 z+0.79 t+8.4 | kern30 0.45 z+1.59 t+11.9 | kern45 0.84 z+3.24 t+18.5
+gradient          soft3 0.11 z+0.23 t+2.2 | kern20 0.05 z+0.21 t+2.2 | kern30 0.12 z+0.46 t+4.4 | kern45 0.28 z+1.01 t+8.5
+three regions     soft3 0.03 z-0.13 t-1.4 | kern20 0.20 z+0.74 t+7.7 | kern30 0.22 z+0.89 t+8.0 | kern45 0.45 z+1.76 t+13.9
+clustered within  soft3 0.01 z-0.57 t-6.6 | kern20 0.00 z-0.07 t-1.1 | kern30 0.02 z-0.22 t-3.0 | kern45 0.05 z-0.06 t-0.7
+WALLS PLANTED     soft3 0.31 z+1.27 t+12.3 | kern20 0.68 z+2.31 t+21.7 | kern30 0.77 z+2.69 t+21.4 | kern45 0.92 z+3.92 t+26.6
+
+READING
+- K=3 removes the three-region failure (0.035) and is near nominal for uniform and nested tissue.
+- NOT SOLVED: gradual borders, reject 0.090, mean z +0.37 (t 5.7). Clustering within regions is conservative, mean z -0.52 (t -8.2).
+- Consequence: averaging z across patients is NOT valid as it stands. A small bias per tissue becomes significant in a cohort.
+  This withdraws the earlier suggestion that the test suits cohorts better than single images.
+- Smooth fields do not fix it: 'soft3' is no better, kernel fields over-reject on nests (0.22 to 0.84).
+- Tile shuffling over-rejects on nests at every width tried (0.38 to 0.97). This is our own tile shuffle, not the CRAWDAD package.
+
+PRIOR WORK
+- Bhate et al., Cell Systems 2022 (Tissue schematics): their level-1 null swaps labels only between vertices whose neighbours
+  carry the same labels, sampled by MCMC, preserving pairwise adjacency counts. This is the same idea as our contact-preserving
+  ("fibre") test. Theirs is applied to neighbourhood instances, ours to single cells. The swap rule is NOT novel to us.

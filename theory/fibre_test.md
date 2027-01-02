@@ -28,3 +28,7 @@ analysis on the same graph can represent.
 What is not covered. Affinities that vary across the tissue (for example tumour nests and stroma with different couplings),
 interactions beyond r, cell-type errors that depend on the neighbourhood, and the choice of r. A spatially varying
 pairwise model can be rejected, so a rejection is not by itself proof of active wall formation.
+
+## Prior work
+
+Bhate et al. (Cell Systems 2022, "Tissue schematics") already test higher-order motifs against a null that swaps labels only between vertices whose neighbours carry the same labels, sampled by MCMC. Our test uses the same swap rule on single cells instead of cellular-neighbourhood instances, so the swap rule is not a new contribution.
