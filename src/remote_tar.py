@@ -1,7 +1,7 @@
 """List a remote tar over HTTP range requests without downloading it: python remote_tar.py URL seconds"""
 import sys,time,tarfile,io,urllib.request
 class R(io.RawIOBase):
-    def __init__(s,u): s.u=u; s.p=0; r=s.get(0,0); s.n=int(r.headers['Content-Range'].split('/')[-1]); s.c=(0,b'')
+    def __init__(s,u): s.u=u; s.p=0; r=s.get(0,0); q=r.headers['Content-Range'].split('/')[-1]; s.n=int(q) if q.isdigit() else 10**13   # some servers hide the size; s.c=(0,b'')
     def get(s,a,b): return urllib.request.urlopen(urllib.request.Request(s.u,headers={'Range':f'bytes={a}-{b}'}),timeout=30)
     def seekable(s): return True
     def readable(s): return True
