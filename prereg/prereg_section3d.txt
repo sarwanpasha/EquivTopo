@@ -15,3 +15,10 @@ ROBUSTNESS (must not reverse the primary)  edge limit 25 um; each gate moved by 
           contact defined by touching masks instead of Delaunay edges.
 SECONDARY all non-epithelial cells; T cells only; sealed share against epithelial fraction compared with the simulated random-mixing curve.
 MINIMUM   A model with fewer than 30 section-enclosed lymphocytes is reported but not used for the claim.
+
+ADDENDUM 1, 2 January 2027, still before any file of the dataset was received (the download had failed up to this point).
+Simulation (examples/section3d_errors.py) shows that cell-type errors bias the result TOWARDS "open": in nested tissue 5% flipped labels raise the open
+share from 0.59 to 0.76, and 10% to 0.89. Adding flips, as listed under ROBUSTNESS, therefore cannot protect the claim. Added requirement:
+STRICT OPEN  Cells without clear evidence of being non-epithelial (epithelial signal above half the epithelial gate, or no positive non-epithelial
+      marker) are treated as epithelium in 3D ONLY; the section result is unchanged. A lymphocyte is strictly open if it is still open.
+      The claim needs the strict-open share to exceed 0.5 as well. If only the ordinary share does, the result is reported as inconclusive.
