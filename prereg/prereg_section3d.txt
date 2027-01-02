@@ -1,0 +1,17 @@
+PLAN: ARE LYMPHOCYTES THAT LOOK ENCLOSED BY EPITHELIUM ON A SECTION ALSO ENCLOSED IN 3D?
+Written 2 January 2027, before any file of the dataset was opened.
+DATA  Four public 3D imaging mass cytometry breast cancer models (Kuett et al., Nature Cancer 2022; Zenodo 5782846). Main and Second come from the same
+      patient. At most three patients, so this is a measurement in a few tumours, not a population estimate.
+CELLS Published 3D cell masks. Cell types from mean marker counts per cell; the exact gating is fixed in an addendum from marker distributions and mask
+      geometry ONLY, before any enclosure is computed.
+2D    Virtual sections every 20 um. A cell is on a section if its mask meets the section plane; position = centroid of that cut. Delaunay edges <= 40 um.
+      A lymphocyte is section-enclosed if its cluster of adjacent non-epithelial cells does not reach the section border (outer 20 um).
+3D    Same definition on the 3D Delaunay graph of the cell centroids. sealed = cluster never reaches the border (outer 20 um) of the volume;
+      open = reaches it with at least 20 non-epithelial cells; undetermined = reaches it with fewer.
+PRIMARY   Share of section-enclosed lymphocytes that are open in 3D, Main model, all sections pooled, undetermined kept in the denominator.
+          Claim "most section rings are not rings" if the share exceeds 0.5 in Main AND in at least one model from another patient.
+          If the share is below 0.5 in Main the claim has failed, and the opposite reading (real sealed niches) is reported as exploratory.
+ROBUSTNESS (must not reverse the primary)  edge limit 25 um; each gate moved by +/- 20%; 2%, 5% and 10% random label flips; section spacing offset by 10 um;
+          contact defined by touching masks instead of Delaunay edges.
+SECONDARY all non-epithelial cells; T cells only; sealed share against epithelial fraction compared with the simulated random-mixing curve.
+MINIMUM   A model with fewer than 30 section-enclosed lymphocytes is reported but not used for the claim.
