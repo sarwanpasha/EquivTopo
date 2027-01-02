@@ -1,0 +1,7 @@
+Breast outcome, one look (prereg_breast_outcome.txt). FAILED.
+747 images (0 failed), 675 patients, 575 with outcome, 184 deaths of disease, 284 deaths in all; 100 folds; C-index
+  Breast-cancer-specific survival: composition 0.617; +contact 0.608; +contact+enclosure 0.594; clinical (age, NPI) 0.685;
+    clinical+composition+contact 0.691; the same +enclosure 0.687
+  PRIMARY: enclosure added to composition+contact -0.0143, one-sided p=0.94, better in 21% of folds. With clinical variables: -0.0035, p=0.73.
+  Overall survival (secondary): -0.0088, p=0.76; with clinical variables -0.0029, p=0.68.
+Decision, as fixed in the plan: enclosure is dropped as a predictor of outcome. The lung gain without stage (+0.060, p=0.029) did not replicate.
