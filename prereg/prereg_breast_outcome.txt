@@ -1,0 +1,16 @@
+Breast outcome test, written 2027-01-01 before any breast outcome was loaded. ONE LOOK.
+Status of the cohort: cell-type labels, their counts and column names have been seen; no feature has been computed on it and no outcome or
+clinical variable of these patients has been opened. prereg_multiplex.txt reserved the cohort for the case that the main lung test passed,
+which it did not; that plan allows a different written hypothesis, and this is it.
+Origin of the hypothesis: in lung, enclosure raised AUROC from 0.595 to 0.655 when stage is not used (secondary test, p=0.029).
+Data: Danenberg 2022 imaging mass cytometry, outcome from cBioPortal study brca_metabric. Images with >= 200 cells; features averaged per patient.
+Features exactly as in lung (enclosure.py, edges to 40 um, z against 100 random relabellings). Types: all epithelial cells form one wall
+type (is_epithelial = 1), as cancer did in lung; every non-epithelial phenotype keeps its label. Walls: epithelial and endothelial.
+Endpoint: breast-cancer-specific survival (death of disease; other deaths and the living censored). Chosen over overall survival because a
+tissue feature has no reason to predict unrelated deaths, which are common in this long follow-up. Overall survival is secondary.
+Model: ridge-penalised Cox regression on the same scaled feature blocks as in lung, 5-fold cross-validation, 20 repeats, inner tuning.
+PRIMARY: C-index(composition+contact+enclosure) - C-index(composition+contact) > 0, Nadeau-Bengio corrected, one-sided 0.05.
+Secondary, no claims: overall survival; the same contrast with age and Nottingham prognostic index in both models.
+Stops before outcomes are used if < 95% of images can be processed, < 500 patients match, or < 100 disease-specific deaths.
+If the primary test fails, enclosure is dropped as a predictor of outcome and the paper says so. Known limit: the z score is not independent of
+composition in real tissue (results_text/confirmatory_2027-01-01.txt), so a pass supports added prognostic value, not wall formation.
