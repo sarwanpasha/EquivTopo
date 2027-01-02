@@ -1,0 +1,13 @@
+Head-to-head with HiGINE (prereg_higine.txt + addendum 1): lung IMC, ten repeats of 5-fold splits, same 399 test patients, mean AUROC
+  HiGINE with stage            0.609 (sd over folds 0.068)
+  stage                        0.604
+  composition                  0.591
+  composition+contact          0.605
+  composition+contact+enclosure 0.669
+  stage+composition            0.662
+  stage+composition+contact    0.668
+  FULL (adds enclosure)        0.682
+PRIMARY FULL minus HiGINE +0.072, one-sided p=0.060, better in 80% of folds. NOT SIGNIFICANT: no claim to beat HiGINE.
+Controls without topology: stage+composition+contact +0.059 (p=0.10); stage+composition +0.052 (p=0.12). Most of the margin is not topology.
+HiGINE was trained once per split with its released settings (seed 314). Its own folds gave 0.681 here and 0.703 in the paper.
+The first comparison job stopped at a patient-set check; no score was computed before addendum 1.
