@@ -1,0 +1,13 @@
+Self-calibrated enclosure test (2027-01-02, simulation only). Regions are inferred from the cell types; the whole procedure, inference included,
+is repeated on tissues simulated from the fitted model (1500 cells, 19 bootstrap tissues, so p >= 0.05). Rejection at 0.05 and mean z (t over tissues)
+  nests, none planted (60 tissues)     bootstrap 0.02, z -0.05 (-0.4)   regions fitted, no calibration 0.07
+  small nests, none planted            bootstrap 0.08, z +0.08 (0.5)    regions fitted, no calibration 0.13
+  nests, 8 walls planted               bootstrap 0.27, z +1.20 (9.0)    regions fitted, no calibration 0.37
+Assumptions violated, no walls built (50 tissues each):
+  uniform tissue                       bootstrap 0.02, z +0.07   shuffle 0.02, z -0.04
+  gradual instead of sharp borders     bootstrap 0.00, z -0.61   shuffle 0.66, z +3.5
+  three kinds of region, two fitted    bootstrap 0.16, z +0.73   shuffle 1.00, z +6.8     <- still fails: number of regions must be estimated
+  clustering inside regions            bootstrap 0.02, z -0.57   shuffle 0.44, z +2.5
+PRIOR WORK: that label shuffling misleads for pairwise colocalisation is known, and was audited over nine workflows, on METABRIC among others, by
+Park and Jung (bioRxiv 10.64898/2026.12.06.771780, 6 Dec 2026). CRAWDAD shuffles within spatial tiles. Only the abstract was read.
+Not claimed as new here: the critique. Possibly new: enclosure (higher-order) under region-aware nulls, and calibration of inferred regions.
