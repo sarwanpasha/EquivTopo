@@ -1,0 +1,15 @@
+3D IMC ENCLOSURE (prereg_section3d.txt with addenda 1-2; one run, code a96db7a). Transcribed from the run output.
+Main (304 um deep, 108,486 cells, epithelial 0.726, 7,461 lymphocytes)
+  PRIMARY  14 section-enclosed lymphocytes: open 0.857 (12), sealed 0.143 (2). All non-epithelial: 633 enclosed, open 0.425, sealed 0.528, undetermined 0.047
+  STRICT   lymphocytes open 0.571, reclassified as epithelium 0.429. All non-epithelial: open 0.107, reclassified 0.867
+  share that look enclosed: lymphocytes 0.006, all non-epithelial 0.070
+  robustness, lymphocyte open share (n): edge 25 um 0.889 (18); sections shifted 0.625 (8); epithelial gate x0.8 0.923 (13), x1.2 0.750 (8);
+  lymph gate x0.8 0.850 (20), x1.2 0.800 (10); flips 2/5/10% 0.846 (13), 0.941 (17), 0.917 (12); touching masks 0.984 (124)
+  types mixed at random: 0.983 open; lymphocyte rings open within +/-10 um in 0.86
+Second (same patient, 184 um, 81,226 cells, epithelial 0.751, 1,433 lymphocytes)
+  PRIMARY  2 enclosed lymphocytes, both open; strict: both reclassified. All non-epithelial: 769 enclosed, open 0.551, sealed 0.386, undetermined 0.062
+LVIBlood, LVILymph (other patients, thin): 0 enclosed lymphocytes and 0 enclosed non-epithelial cells in the middle section.
+VERDICT  CLAIM NOT SUPPORTED. Main has 14 section-enclosed lymphocytes, below the minimum of 30 fixed in advance, and no model from another patient has
+any. The direction (12 of 14 open) agrees with the prediction but is not evidence by the plan. Most enclosed non-epithelial cells carry ambiguous
+markers (0.867 reclassified under the strict rule), so the "sealed" share among them may be mislabelled epithelium.
+Random mixing is a poor model of this tissue: only 0.6% of lymphocytes look enclosed.
